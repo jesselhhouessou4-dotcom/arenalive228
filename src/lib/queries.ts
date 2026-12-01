@@ -3,6 +3,7 @@ import { queryOptions, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Match, Team, Tables } from "./sports";
 import { getPublicMatch } from "./match.functions";
+import { logoPathFromUrl, validateLogoFile } from "./events";
 
 function unwrap<R extends { data: unknown; error: { message: string } | null }>(res: R): NonNullable<R["data"]> {
   if (res.error) throw new Error(res.error.message);
@@ -152,4 +153,75 @@ export async function uploadPhoto(file: File, folder: string): Promise<string> {
   const signed = await supabase.storage.from("player-photos").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
   if (signed.error) throw new Error(signed.error.message);
   return signed.data.signedUrl;
+}
+
+// ===== ÉVÉNEMENTS =====
+export type EventRow = Tables<"events">;
+
+/** Événements publiés (page publique). */
+export const publishedEventsQuery = () =>
+  queryOptions({
+    queryKey: ["events", "published"],
+    queryFn: async () =>
+      unwrap(await supabase.from("events").select("*").eq("status", "publie").order("starts_at", { ascending: true })),
+  });
+
+/** Tous les événements, brouillons et archives compris (réservé aux admins par les règles de la base). */
+export const allEventsQuery = () =>
+  queryOptions({
+    queryKey: ["events", "all"],
+    queryFn: async () => unwrap(await supabase.from("events").select("*").order("starts_at", { ascending: false })),
+  });
+
+export const eventQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["event", id],
+    queryFn: async () => unwrap(await supabase.from("events").select("*").eq("id", id).single()),
+  });
+
+/** Identifiants des événements auxquels l'utilisateur connecté est inscrit. */
+export const myRegistrationsQuery = (userId: string | undefined) =>
+  queryOptions({
+    queryKey: ["event-registrations", "mine", userId ?? "anon"],
+    enabled: !!userId,
+    queryFn: async () => {
+      const rows = unwrap(await supabase.from("event_registrations").select("event_id").eq("user_id", userId!));
+      return rows.map((r) => r.event_id);
+    },
+  });
+
+export const eventParticipantsQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["event-participants", id],
+    queryFn: async () => unwrap(await supabase.rpc("event_participant_count", { p_event: id })) as number,
+  });
+
+/** Nombre d'inscrits par événement (vue admin). */
+export const allRegistrationCountsQuery = () =>
+  queryOptions({
+    queryKey: ["event-registrations", "counts"],
+    queryFn: async () => {
+      const rows = unwrap(await supabase.from("event_registrations").select("event_id"));
+      const counts: Record<string, number> = {};
+      for (const r of rows) counts[r.event_id] = (counts[r.event_id] ?? 0) + 1;
+      return counts;
+    },
+  });
+
+/** Envoie un logo dans l'espace public « event-logos » et renvoie son adresse publique. */
+export async function uploadEventLogo(file: File): Promise<string> {
+  const problem = validateLogoFile(file);
+  if (problem) throw new Error(problem);
+  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const up = await supabase.storage.from("event-logos").upload(path, file, { contentType: file.type });
+  if (up.error) throw new Error(up.error.message);
+  return supabase.storage.from("event-logos").getPublicUrl(path).data.publicUrl;
+}
+
+/** Supprime l'ancien fichier d'un logo (à appeler après un remplacement ou une suppression). */
+export async function deleteEventLogoByUrl(url: string | null | undefined): Promise<void> {
+  const path = logoPathFromUrl(url);
+  if (!path) return;
+  await supabase.storage.from("event-logos").remove([path]);
 }

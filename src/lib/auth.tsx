@@ -8,6 +8,11 @@ type AuthState = {
   loading: boolean;
   isAdmin: boolean;
   isScorer: boolean;
+  /** Super admin : peut tout faire et ne peut pas être bloqué. */
+  isSuperAdmin: boolean;
+  /** Compte bloqué par un administrateur (jamais vrai pour un super admin). */
+  blocked: boolean;
+  blockedReason: string | null;
   refresh: () => Promise<void>;
 };
 
@@ -17,20 +22,34 @@ const AuthContext = createContext<AuthState>({
   loading: true,
   isAdmin: false,
   isScorer: false,
+  isSuperAdmin: false,
+  blocked: false,
+  blockedReason: null,
   refresh: async () => {},
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [roles, setRoles] = useState<string[]>([]);
+  const [blockedAt, setBlockedAt] = useState<string | null>(null);
+  const [blockedReason, setBlockedReason] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   async function load(u: User | null) {
     setUser(u);
     if (u) {
-      const { data } = await supabase.from("user_roles").select("role").eq("user_id", u.id);
-      setRoles((data ?? []).map((r) => r.role));
-    } else setRoles([]);
+      const [rolesRes, profileRes] = await Promise.all([
+        supabase.from("user_roles").select("role").eq("user_id", u.id),
+        supabase.from("profiles").select("blocked_at, blocked_reason").eq("id", u.id).maybeSingle(),
+      ]);
+      setRoles((rolesRes.data ?? []).map((r) => r.role));
+      setBlockedAt(profileRes.data?.blocked_at ?? null);
+      setBlockedReason(profileRes.data?.blocked_reason ?? null);
+    } else {
+      setRoles([]);
+      setBlockedAt(null);
+      setBlockedReason(null);
+    }
     setLoading(false);
   }
 
@@ -44,14 +63,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // Le super admin passe partout et ne peut jamais être bloqué (la base applique les mêmes règles).
+  const isSuperAdmin = roles.includes("super_admin");
+  const blocked = !!blockedAt && !isSuperAdmin;
+
   return (
     <AuthContext.Provider
       value={{
         user,
         roles,
         loading,
-        isAdmin: roles.includes("admin"),
-        isScorer: roles.includes("marqueur"),
+        isSuperAdmin,
+        blocked,
+        blockedReason: blocked ? blockedReason : null,
+        // Un compte bloqué perd ses droits d'affichage (la base lui retire aussi les droits réels).
+        isAdmin: !blocked && (roles.includes("admin") || isSuperAdmin),
+        isScorer: !blocked && (roles.includes("marqueur") || isSuperAdmin),
         refresh: async () => {
           const { data } = await supabase.auth.getUser();
           await load(data.user ?? null);

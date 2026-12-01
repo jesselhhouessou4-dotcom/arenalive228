@@ -57,6 +57,20 @@
       "when": 1796150909815,
       "tag": "0007_santa_rounds_admin_only",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796162052288,
+      "tag": "0008_add_super_admin_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796162133539,
+      "tag": "0009_events_and_user_blocking",
+      "breakpoints": true
     }
   ]
 }

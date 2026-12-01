@@ -36,7 +36,9 @@ function blank() {
     registration_enabled: true,
     max_participants: "",
     status: "brouillon" as EventStatus,
-    ...DEFAULT_EVENT_COLORS,
+    color_primary: DEFAULT_EVENT_COLORS.color_primary as string,
+    color_secondary: DEFAULT_EVENT_COLORS.color_secondary as string,
+    color_background: DEFAULT_EVENT_COLORS.color_background as string,
   };
 }
 

@@ -56,7 +56,7 @@ function Users() {
   async function block() {
     if (!toBlock) return;
     setBusy(true);
-    const { error } = await supabase.rpc("block_user", { p_user: toBlock.id, p_reason: reason.trim() || undefined });
+    const { error } = await supabase.rpc("block_user", { p_user: toBlock.id, ...(reason.trim() ? { p_reason: reason.trim() } : {}) });
     setBusy(false);
     if (error) return toast.error(errMsg(error));
     toast.success(`${toBlock.display_name ?? toBlock.email} est bloqué`);

@@ -72,7 +72,7 @@ export function safeColor(value: string | null | undefined, fallback: string): s
 /** Texte noir ou blanc, selon ce qui se lit le mieux sur la couleur donnée. */
 export function readableTextColor(hex: string): "#111111" | "#ffffff" {
   const h = isHexColor(hex) ? hex : "#000000";
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
   const luminance = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   return luminance > 0.4 ? "#111111" : "#ffffff";
@@ -174,5 +174,5 @@ export function validateLogoFile(file: { type: string; size: number }): string |
 export function logoPathFromUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   const m = url.match(/\/event-logos\/([^?#]+)/);
-  return m ? decodeURIComponent(m[1]) : null;
+  return m?.[1] ? decodeURIComponent(m[1]) : null;
 }

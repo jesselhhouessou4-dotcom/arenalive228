@@ -43,6 +43,13 @@
       "when": 1796149879432,
       "tag": "0005_add_event_types",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796150573140,
+      "tag": "0006_you_are_santa",
+      "breakpoints": true
     }
   ]
 }

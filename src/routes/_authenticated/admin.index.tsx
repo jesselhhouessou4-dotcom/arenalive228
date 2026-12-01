@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, LogOut, Radio, Users } from "lucide-react";
+import { ChevronRight, Gift, LogOut, Radio, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { matchesQuery, tournamentsQuery } from "@/lib/queries";
@@ -117,6 +117,11 @@ function AdminHome() {
           <Link to="/admin/utilisateurs" className="flex items-center gap-3 rounded-2xl border bg-card p-4">
             <Users className="h-5 w-5 text-primary" />
             <span className="flex-1 font-semibold">Utilisateurs & rôles (marqueurs)</span>
+            <ChevronRight className="h-5 w-5 text-muted-foreground" />
+          </Link>
+          <Link to="/admin/santa" className="flex items-center gap-3 rounded-2xl border bg-card p-4">
+            <Gift className="h-5 w-5 text-primary" />
+            <span className="flex-1 font-semibold">You Are Santa (Père Noël secret)</span>
             <ChevronRight className="h-5 w-5 text-muted-foreground" />
           </Link>
         </>

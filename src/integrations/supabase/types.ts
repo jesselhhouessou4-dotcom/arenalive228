@@ -360,6 +360,154 @@ export type Database = {
         }
         Relationships: []
       }
+      santa_assignments: {
+        Row: {
+          drawn_at: string | null
+          giver_id: string
+          id: string
+          recipient_id: string
+          round_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          drawn_at?: string | null
+          giver_id: string
+          id?: string
+          recipient_id: string
+          round_id: string
+        }
+        Update: {
+          drawn_at?: string | null
+          giver_id?: string
+          id?: string
+          recipient_id?: string
+          round_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "santa_assignments_giver_id_fkey"
+            columns: ["giver_id"]
+            isOneToOne: false
+            referencedRelation: "santa_students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "santa_assignments_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "santa_students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "santa_assignments_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "santa_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      santa_classes: {
+        Row: {
+          created_at: string
+          id: string
+          join_code: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          join_code?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          join_code?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      santa_rounds: {
+        Row: {
+          budget_fcfa: number | null
+          created_at: string
+          gift_on: string | null
+          id: string
+          kind: string
+          label: string
+          opens_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          budget_fcfa?: number | null
+          created_at?: string
+          gift_on?: string | null
+          id?: string
+          kind?: string
+          label: string
+          opens_at: string
+        }
+        Update: {
+          budget_fcfa?: number | null
+          created_at?: string
+          gift_on?: string | null
+          id?: string
+          kind?: string
+          label?: string
+          opens_at?: string
+        }
+        Relationships: []
+      }
+      santa_students: {
+        Row: {
+          active: boolean
+          claimed_at: string | null
+          class_id: string
+          created_at: string
+          failed_attempts: number
+          full_name: string
+          id: string
+          locked_until: string | null
+          pin_hash: string | null
+          token_hash: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          claimed_at?: string | null
+          class_id: string
+          created_at?: string
+          failed_attempts?: number
+          full_name: string
+          id?: string
+          locked_until?: string | null
+          pin_hash?: string | null
+          token_hash?: string | null
+        }
+        Update: {
+          active?: boolean
+          claimed_at?: string | null
+          class_id?: string
+          created_at?: string
+          failed_attempts?: number
+          full_name?: string
+          id?: string
+          locked_until?: string | null
+          pin_hash?: string | null
+          token_hash?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "santa_students_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "santa_classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sports: {
         Row: {
           id: string
@@ -514,6 +662,60 @@ export type Database = {
       }
       recompute_match: { Args: { _match_id: string }; Returns: undefined }
       resume_match: { Args: { _match_id: string }; Returns: undefined }
+      santa_classes_public: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
+      santa_generate_assignments: {
+        Args: { p_class_id: string }
+        Returns: number
+      }
+      santa_login: {
+        Args: {
+          p_class_code?: string
+          p_class_id: string
+          p_pin: string
+          p_student_id: string
+        }
+        Returns: Json
+      }
+      santa_me: { Args: { p_token: string }; Returns: Json }
+      santa_reveal: {
+        Args: { p_round_id: string; p_token: string }
+        Returns: Json
+      }
+      santa_roster: {
+        Args: { p_class_code: string; p_class_id: string }
+        Returns: {
+          claimed: boolean
+          full_name: string
+          id: string
+        }[]
+      }
+      santa_student_from_token: {
+        Args: { p_token: string }
+        Returns: {
+          active: boolean
+          claimed_at: string | null
+          class_id: string
+          created_at: string
+          failed_attempts: number
+          full_name: string
+          id: string
+          locked_until: string | null
+          pin_hash: string | null
+          token_hash: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "santa_students"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       app_role: "admin" | "marqueur"

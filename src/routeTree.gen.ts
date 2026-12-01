@@ -12,12 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as SantaRouteImport } from './routes/santa'
 import { Route as TournoisRouteImport } from './routes/tournois'
 import { Route as EquipeIdRouteImport } from './routes/equipe.$id'
 import { Route as JoueurIdRouteImport } from './routes/joueur.$id'
 import { Route as MatchIdRouteImport } from './routes/match.$id'
 import { Route as TournoiIdRouteImport } from './routes/tournoi.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminSantaRouteImport } from './routes/_authenticated/admin.santa'
 import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated/admin.utilisateurs'
 import { Route as AuthenticatedAdminEquipesIdRouteImport } from './routes/_authenticated/admin.equipes.$id'
 import { Route as AuthenticatedAdminLiveIdRouteImport } from './routes/_authenticated/admin.live.$id'
@@ -36,6 +38,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SantaRoute = SantaRouteImport.update({
+  id: '/santa',
+  path: '/santa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TournoisRoute = TournoisRouteImport.update({
@@ -66,6 +73,11 @@ const TournoiIdRoute = TournoiIdRouteImport.update({
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminSantaRoute = AuthenticatedAdminSantaRouteImport.update({
+  id: '/admin/santa',
+  path: '/admin/santa',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAdminUtilisateursRoute =
@@ -102,11 +114,13 @@ const AuthenticatedAdminTournoisIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
   '/equipe/$id': typeof EquipeIdRoute
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/equipes/$id': typeof AuthenticatedAdminEquipesIdRoute
@@ -117,11 +131,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
   '/equipe/$id': typeof EquipeIdRoute
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/equipes/$id': typeof AuthenticatedAdminEquipesIdRoute
@@ -134,11 +150,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
   '/equipe/$id': typeof EquipeIdRoute
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/_authenticated/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/_authenticated/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/equipes/$id': typeof AuthenticatedAdminEquipesIdRoute
@@ -151,11 +169,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/santa'
     | '/tournois'
     | '/equipe/$id'
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/admin/santa'
     | '/admin/utilisateurs'
     | '/admin/'
     | '/admin/equipes/$id'
@@ -166,11 +186,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/santa'
     | '/tournois'
     | '/equipe/$id'
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/admin/santa'
     | '/admin/utilisateurs'
     | '/admin'
     | '/admin/equipes/$id'
@@ -182,11 +204,13 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/santa'
     | '/tournois'
     | '/equipe/$id'
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/_authenticated/admin/santa'
     | '/_authenticated/admin/utilisateurs'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/equipes/$id'
@@ -199,6 +223,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  SantaRoute: typeof SantaRoute
   TournoisRoute: typeof TournoisRoute
   EquipeIdRoute: typeof EquipeIdRoute
   JoueurIdRoute: typeof JoueurIdRoute
@@ -227,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/santa': {
+      id: '/santa'
+      path: '/santa'
+      fullPath: '/santa'
+      preLoaderRoute: typeof SantaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tournois': {
@@ -271,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/santa': {
+      id: '/_authenticated/admin/santa'
+      path: '/admin/santa'
+      fullPath: '/admin/santa'
+      preLoaderRoute: typeof AuthenticatedAdminSantaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/utilisateurs': {
       id: '/_authenticated/admin/utilisateurs'
       path: '/admin/utilisateurs'
@@ -310,6 +349,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminSantaRoute: typeof AuthenticatedAdminSantaRoute
   AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminEquipesIdRoute: typeof AuthenticatedAdminEquipesIdRoute
@@ -319,6 +359,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminSantaRoute: AuthenticatedAdminSantaRoute,
   AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminEquipesIdRoute: AuthenticatedAdminEquipesIdRoute,
@@ -334,6 +375,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  SantaRoute: SantaRoute,
   TournoisRoute: TournoisRoute,
   EquipeIdRoute: EquipeIdRoute,
   JoueurIdRoute: JoueurIdRoute,

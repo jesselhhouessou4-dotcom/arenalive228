@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,7 +41,7 @@ function AuthPage() {
         if (error) throw error;
         toast.success("Connecté !");
       } else {
-        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/admin" } });
+        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/evenements" } });
         if (error) throw error;
         toast.success("Compte créé. Vérifiez votre boîte mail pour confirmer votre adresse.");
         setMode("in");
@@ -56,6 +56,21 @@ function AuthPage() {
 
   if (user && !loading && !roles.length)
     return (
+      <div className="mx-auto max-w-sm space-y-4 rounded-3xl border bg-card p-6 text-center">
+        <h1 className="font-display text-2xl font-bold uppercase">Mon compte</h1>
+        <p className="text-sm text-muted-foreground">
+          Connecté avec {user.email}. Tu peux consulter les événements et t'y inscrire.
+        </p>
+        <Button asChild>
+          <Link to="/evenements">Voir les événements</Link>
+        </Button>
+        <Button variant="secondary" onClick={() => supabase.auth.signOut()}>
+          Se déconnecter
+        </Button>
+      </div>
+    );
+
+  return (
       <div className="mx-auto max-w-sm space-y-4 rounded-3xl border bg-card p-6 text-center">
         <h1 className="font-display text-2xl font-bold uppercase">Compte en attente</h1>
         <p className="text-sm text-muted-foreground">

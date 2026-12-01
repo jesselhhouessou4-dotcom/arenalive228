@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, Gift, LogOut, Radio, Users } from "lucide-react";
+import { CalendarDays, ChevronRight, Gift, LogOut, Radio, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { matchesQuery, tournamentsQuery } from "@/lib/queries";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/_authenticated/admin/")({
 });
 
 function AdminHome() {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isSuperAdmin } = useAuth();
   const qc = useQueryClient();
   const tournaments = useQuery({ ...tournamentsQuery(), enabled: isAdmin });
   const matches = useQuery(matchesQuery());
@@ -44,7 +44,7 @@ function AdminHome() {
     <div className="space-y-8">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">{isAdmin ? "Administrateur" : "Marqueur"}</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent">{isSuperAdmin ? "Super admin" : isAdmin ? "Administrateur" : "Marqueur"}</p>
           <h1 className="font-display text-3xl font-extrabold uppercase">Espace admin</h1>
           <p className="text-xs text-muted-foreground">{user?.email}</p>
         </div>
@@ -116,7 +116,12 @@ function AdminHome() {
           </Section>
           <Link to="/admin/utilisateurs" className="flex items-center gap-3 rounded-2xl border bg-card p-4">
             <Users className="h-5 w-5 text-primary" />
-            <span className="flex-1 font-semibold">Utilisateurs & rôles (marqueurs)</span>
+            <span className="flex-1 font-semibold">Utilisateurs, rôles et blocage</span>
+            <ChevronRight className="h-5 w-5 text-muted-foreground" />
+          </Link>
+          <Link to="/admin/evenements" className="flex items-center gap-3 rounded-2xl border bg-card p-4">
+            <CalendarDays className="h-5 w-5 text-primary" />
+            <span className="flex-1 font-semibold">Événements (création, logo, couleurs, inscrits)</span>
             <ChevronRight className="h-5 w-5 text-muted-foreground" />
           </Link>
           <Link to="/admin/santa" className="flex items-center gap-3 rounded-2xl border bg-card p-4">

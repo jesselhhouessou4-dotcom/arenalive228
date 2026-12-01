@@ -572,6 +572,7 @@ export type Database = {
           failed_attempts: number
           full_name: string
           id: string
+          id_sex: number | null
           locked_until: string | null
           pin_hash: string | null
           token_hash: string | null
@@ -585,6 +586,7 @@ export type Database = {
           failed_attempts?: number
           full_name: string
           id?: string
+          id_sex?: number | null
           locked_until?: string | null
           pin_hash?: string | null
           token_hash?: string | null
@@ -597,6 +599,7 @@ export type Database = {
           failed_attempts?: number
           full_name?: string
           id?: string
+          id_sex?: number | null
           locked_until?: string | null
           pin_hash?: string | null
           token_hash?: string | null
@@ -609,7 +612,30 @@ export type Database = {
             referencedRelation: "santa_classes"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "santa_students_id_sex_fkey"
+            columns: ["id_sex"]
+            isOneToOne: false
+            referencedRelation: "sex"
+            referencedColumns: ["id_sex"]
+          },
         ]
+      }
+      sex: {
+        Row: {
+          id_sex: number
+          intitule_sex: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id_sex?: number
+          intitule_sex?: string | null
+        }
+        Update: {
+          id_sex?: number
+          intitule_sex?: string | null
+        }
+        Relationships: []
       }
       sports: {
         Row: {
@@ -816,6 +842,7 @@ export type Database = {
           failed_attempts: number
           full_name: string
           id: string
+          id_sex: number | null
           locked_until: string | null
           pin_hash: string | null
           token_hash: string | null

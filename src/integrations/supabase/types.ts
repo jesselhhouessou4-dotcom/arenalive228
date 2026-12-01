@@ -24,6 +24,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lineup_status"]
           team_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_captain?: boolean
@@ -81,6 +82,7 @@ export type Database = {
           team_id: string | null
           type: Database["public"]["Enums"]["event_type"]
         }
+        ComputedFields: never
         Insert: {
           auto_generated?: boolean
           created_at?: string
@@ -159,6 +161,7 @@ export type Database = {
           resumed_at: string | null
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           created_by?: string | null
           created_by_name?: string | null
@@ -199,7 +202,7 @@ export type Database = {
           group_name: string | null
           id: string
           is_paused: boolean
-          officials: Json
+          officials: NonNullable<Json>
           pause_reason: string | null
           paused_at: string | null
           period_started_at: string | null
@@ -216,6 +219,7 @@ export type Database = {
           tournament_id: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_period?: number
@@ -223,7 +227,7 @@ export type Database = {
           group_name?: string | null
           id?: string
           is_paused?: boolean
-          officials?: Json
+          officials?: NonNullable<Json>
           pause_reason?: string | null
           paused_at?: string | null
           period_started_at?: string | null
@@ -247,7 +251,7 @@ export type Database = {
           group_name?: string | null
           id?: string
           is_paused?: boolean
-          officials?: Json
+          officials?: NonNullable<Json>
           pause_reason?: string | null
           paused_at?: string | null
           period_started_at?: string | null
@@ -305,6 +309,7 @@ export type Database = {
           position: string | null
           team_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -340,6 +345,7 @@ export type Database = {
           email: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -361,6 +367,7 @@ export type Database = {
           period_label: string
           periods: number
         }
+        ComputedFields: never
         Insert: {
           id: string
           name: string
@@ -388,6 +395,7 @@ export type Database = {
           short_name: string | null
           tournament_id: string
         }
+        ComputedFields: never
         Insert: {
           assistant_coach?: string | null
           coach?: string | null
@@ -433,6 +441,7 @@ export type Database = {
           start_date: string | null
           status: Database["public"]["Enums"]["tournament_status"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date?: string | null
@@ -469,6 +478,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -527,20 +537,6 @@ export type Database = {
         | "block"
         | "rebond"
         | "exclusion"
-        | "faute"
-        | "faute_main"
-        | "coup_franc"
-        | "corner"
-        | "touche"
-        | "penalty_accorde"
-        | "penalty_manque"
-        | "but_contre_son_camp"
-        | "faute_offensive"
-        | "faute_antisportive"
-        | "faute_disqualifiante"
-        | "faute_technique_coach"
-        | "perte_balle"
-        | "temps_mort"
       lineup_status: "titulaire" | "remplacant" | "reserve"
       match_status: "a_venir" | "en_cours" | "termine"
       tournament_format: "poules" | "elimination"
@@ -693,20 +689,6 @@ export const Constants = {
         "block",
         "rebond",
         "exclusion",
-        "faute",
-        "faute_main",
-        "coup_franc",
-        "corner",
-        "touche",
-        "penalty_accorde",
-        "penalty_manque",
-        "but_contre_son_camp",
-        "faute_offensive",
-        "faute_antisportive",
-        "faute_disqualifiante",
-        "faute_technique_coach",
-        "perte_balle",
-        "temps_mort",
       ],
       lineup_status: ["titulaire", "remplacant", "reserve"],
       match_status: ["a_venir", "en_cours", "termine"],

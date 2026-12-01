@@ -71,18 +71,6 @@ function AuthPage() {
     );
 
   return (
-      <div className="mx-auto max-w-sm space-y-4 rounded-3xl border bg-card p-6 text-center">
-        <h1 className="font-display text-2xl font-bold uppercase">Compte en attente</h1>
-        <p className="text-sm text-muted-foreground">
-          Vous êtes connecté avec {user.email}, mais aucun rôle ne vous est encore attribué. Demandez à un administrateur de vous nommer marqueur.
-        </p>
-        <Button variant="secondary" onClick={() => supabase.auth.signOut()}>
-          Se déconnecter
-        </Button>
-      </div>
-    );
-
-  return (
     <div className="mx-auto max-w-sm space-y-6 pt-6">
       <div className="text-center">
         <Logo className="text-4xl" />

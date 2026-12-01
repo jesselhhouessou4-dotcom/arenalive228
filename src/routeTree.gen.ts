@@ -12,13 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as EvenementsRouteImport } from './routes/evenements'
 import { Route as SantaRouteImport } from './routes/santa'
 import { Route as TournoisRouteImport } from './routes/tournois'
 import { Route as EquipeIdRouteImport } from './routes/equipe.$id'
+import { Route as EvenementIdRouteImport } from './routes/evenement.$id'
 import { Route as JoueurIdRouteImport } from './routes/joueur.$id'
 import { Route as MatchIdRouteImport } from './routes/match.$id'
 import { Route as TournoiIdRouteImport } from './routes/tournoi.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminEvenementsRouteImport } from './routes/_authenticated/admin.evenements'
 import { Route as AuthenticatedAdminSantaRouteImport } from './routes/_authenticated/admin.santa'
 import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated/admin.utilisateurs'
 import { Route as AuthenticatedAdminEquipesIdRouteImport } from './routes/_authenticated/admin.equipes.$id'
@@ -40,6 +43,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EvenementsRoute = EvenementsRouteImport.update({
+  id: '/evenements',
+  path: '/evenements',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SantaRoute = SantaRouteImport.update({
   id: '/santa',
   path: '/santa',
@@ -53,6 +61,11 @@ const TournoisRoute = TournoisRouteImport.update({
 const EquipeIdRoute = EquipeIdRouteImport.update({
   id: '/equipe/$id',
   path: '/equipe/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvenementIdRoute = EvenementIdRouteImport.update({
+  id: '/evenement/$id',
+  path: '/evenement/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JoueurIdRoute = JoueurIdRouteImport.update({
@@ -75,6 +88,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminEvenementsRoute =
+  AuthenticatedAdminEvenementsRouteImport.update({
+    id: '/admin/evenements',
+    path: '/admin/evenements',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminSantaRoute = AuthenticatedAdminSantaRouteImport.update({
   id: '/admin/santa',
   path: '/admin/santa',
@@ -114,12 +133,15 @@ const AuthenticatedAdminTournoisIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/evenements': typeof EvenementsRoute
   '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
   '/equipe/$id': typeof EquipeIdRoute
+  '/evenement/$id': typeof EvenementIdRoute
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
   '/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -131,12 +153,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/evenements': typeof EvenementsRoute
   '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
   '/equipe/$id': typeof EquipeIdRoute
+  '/evenement/$id': typeof EvenementIdRoute
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
   '/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -150,12 +175,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/evenements': typeof EvenementsRoute
   '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
   '/equipe/$id': typeof EquipeIdRoute
+  '/evenement/$id': typeof EvenementIdRoute
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/_authenticated/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
   '/_authenticated/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/_authenticated/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -169,12 +197,15 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/evenements'
     | '/santa'
     | '/tournois'
     | '/equipe/$id'
+    | '/evenement/$id'
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/admin/evenements'
     | '/admin/santa'
     | '/admin/utilisateurs'
     | '/admin/'
@@ -186,12 +217,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/evenements'
     | '/santa'
     | '/tournois'
     | '/equipe/$id'
+    | '/evenement/$id'
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/admin/evenements'
     | '/admin/santa'
     | '/admin/utilisateurs'
     | '/admin'
@@ -204,12 +238,15 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/evenements'
     | '/santa'
     | '/tournois'
     | '/equipe/$id'
+    | '/evenement/$id'
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/_authenticated/admin/evenements'
     | '/_authenticated/admin/santa'
     | '/_authenticated/admin/utilisateurs'
     | '/_authenticated/admin/'
@@ -223,9 +260,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  EvenementsRoute: typeof EvenementsRoute
   SantaRoute: typeof SantaRoute
   TournoisRoute: typeof TournoisRoute
   EquipeIdRoute: typeof EquipeIdRoute
+  EvenementIdRoute: typeof EvenementIdRoute
   JoueurIdRoute: typeof JoueurIdRoute
   MatchIdRoute: typeof MatchIdRoute
   TournoiIdRoute: typeof TournoiIdRoute
@@ -254,6 +293,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/evenements': {
+      id: '/evenements'
+      path: '/evenements'
+      fullPath: '/evenements'
+      preLoaderRoute: typeof EvenementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/santa': {
       id: '/santa'
       path: '/santa'
@@ -273,6 +319,13 @@ declare module '@tanstack/react-router' {
       path: '/equipe/$id'
       fullPath: '/equipe/$id'
       preLoaderRoute: typeof EquipeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evenement/$id': {
+      id: '/evenement/$id'
+      path: '/evenement/$id'
+      fullPath: '/evenement/$id'
+      preLoaderRoute: typeof EvenementIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/joueur/$id': {
@@ -301,6 +354,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/evenements': {
+      id: '/_authenticated/admin/evenements'
+      path: '/admin/evenements'
+      fullPath: '/admin/evenements'
+      preLoaderRoute: typeof AuthenticatedAdminEvenementsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/santa': {
@@ -349,6 +409,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminEvenementsRoute: typeof AuthenticatedAdminEvenementsRoute
   AuthenticatedAdminSantaRoute: typeof AuthenticatedAdminSantaRoute
   AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -359,6 +420,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminEvenementsRoute: AuthenticatedAdminEvenementsRoute,
   AuthenticatedAdminSantaRoute: AuthenticatedAdminSantaRoute,
   AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
@@ -375,9 +437,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  EvenementsRoute: EvenementsRoute,
   SantaRoute: SantaRoute,
   TournoisRoute: TournoisRoute,
   EquipeIdRoute: EquipeIdRoute,
+  EvenementIdRoute: EvenementIdRoute,
   JoueurIdRoute: JoueurIdRoute,
   MatchIdRoute: MatchIdRoute,
   TournoiIdRoute: TournoiIdRoute,

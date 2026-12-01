@@ -1,23 +1,45 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Trophy, Shield, LogIn } from "lucide-react";
+import { Ban, CalendarDays, Home, LogIn, LogOut, Shield, Trophy, UserRound } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/common";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { user, isAdmin, isScorer } = useAuth();
+  const { user, isAdmin, isScorer, blocked, blockedReason } = useAuth();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const isLive = path.startsWith("/admin/live");
   // La page publique du jeu de Noël a son propre cadre (voir routes/santa.tsx).
   if (path === "/santa" || path.startsWith("/santa/")) return <>{children}</>;
 
+  // Compte bloqué par un administrateur : plus rien n'est accessible, sauf la déconnexion.
+  if (user && blocked)
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <div className="w-full max-w-sm space-y-4 rounded-3xl border bg-card p-6 text-center">
+          <Ban className="mx-auto h-10 w-10 text-destructive" />
+          <h1 className="font-display text-2xl font-bold uppercase">Compte bloqué</h1>
+          <p className="text-sm text-muted-foreground">Un administrateur a bloqué l'accès de ce compte.</p>
+          {blockedReason && <p className="rounded-xl bg-secondary p-3 text-sm">Motif : {blockedReason}</p>}
+          <Button variant="secondary" onClick={() => supabase.auth.signOut()}>
+            <LogOut className="h-4 w-4" /> Se déconnecter
+          </Button>
+        </div>
+      </div>
+    );
+
+  const showAdmin = !!user && (isAdmin || isScorer);
   const nav = [
     { to: "/", label: "Accueil", icon: Home, active: path === "/" },
     { to: "/tournois", label: "Tournois", icon: Trophy, active: path.startsWith("/tournoi") },
-    user && (isAdmin || isScorer)
+    { to: "/evenements", label: "Événements", icon: CalendarDays, active: path.startsWith("/evenement") },
+    showAdmin
       ? { to: "/admin", label: "Espace admin", icon: Shield, active: path.startsWith("/admin") }
-      : { to: "/auth", label: "Connexion", icon: LogIn, active: path.startsWith("/auth") },
+      : user
+        ? { to: "/auth", label: "Mon compte", icon: UserRound, active: path.startsWith("/auth") }
+        : { to: "/auth", label: "Connexion", icon: LogIn, active: path.startsWith("/auth") },
   ] as const;
 
   return (
@@ -46,7 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className={cn("mx-auto max-w-3xl px-4 py-5", !isLive && "pb-28 sm:pb-10")}>{children}</main>
       {!isLive && (
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg sm:hidden">
-          <div className="grid grid-cols-3">
+          <div className="grid grid-cols-4">
             {nav.map((n) => (
               <Link
                 key={n.to}

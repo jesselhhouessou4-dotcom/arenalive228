@@ -22,7 +22,7 @@ import {
   type SantaSession,
 } from "@/lib/santa";
 import { cn } from "@/lib/utils";
-import { SantaButton, SantaCard, SantaFrame, SantaTitle, VioumMark, santaInput } from "@/components/santa/SantaUI";
+import { SantaButton, SantaCard, SantaFrame, SantaTitle, VioumMark, santaInput } from "@/components/SantaUI";
 
 export function SantaStudentApp() {
   const [session, setSession] = useState<SantaSession | null | undefined>(undefined);

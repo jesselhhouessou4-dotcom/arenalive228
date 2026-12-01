@@ -20,7 +20,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ClassesPanel } from "@/components/santa/AdminClasses";
+import { ClassesPanel } from "@/components/AdminClasses";
 import {
   DEFAULT_BUDGET_FCFA,
   buildRounds,

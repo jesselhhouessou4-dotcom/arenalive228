@@ -36,6 +36,13 @@
       "when": 1796149823226,
       "tag": "0004_harden_roles_and_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796149879432,
+      "tag": "0005_add_event_types",
+      "breakpoints": true
     }
   ]
 }

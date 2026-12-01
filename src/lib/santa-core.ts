@@ -94,7 +94,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 const parseYmd = (s: string) => {
   const [y, m, d] = s.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
+  return new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1));
 };
 
 /** Prochain jour de cours (lundi–vendredi) strictement après la date donnée. */

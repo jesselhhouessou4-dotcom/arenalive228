@@ -28,9 +28,9 @@ describe("calendrier", () => {
     const weekly = r.filter((x) => x.kind === "semaine");
     expect(weekly.map((x) => x.opens_at.slice(0, 10))).toEqual(["2026-12-02", "2026-12-04", "2026-12-07", "2026-12-09", "2026-12-11", "2026-12-14", "2026-12-16", "2026-12-18"]);
     expect(weekly.every((x) => x.budget_fcfa === 500)).toBe(true);
-    expect(weekly[1].gift_on).toBe("2026-12-07");
-    expect(weekly[0].label).toBe("Tirage du mercredi 2 décembre");
-    expect(weekly[0].opens_at).toBe("2026-12-02T17:00:00+00:00");
+    expect(weekly[1]!.gift_on).toBe("2026-12-07");
+    expect(weekly[0]!.label).toBe("Tirage du mercredi 2 décembre");
+    expect(weekly[0]!.opens_at).toBe("2026-12-02T17:00:00+00:00");
     const noel = r[r.length - 1];
     expect(noel).toMatchObject({ kind: "noel", gift_on: "2026-12-25", budget_fcfa: null });
     expect(r).toHaveLength(9);

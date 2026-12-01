@@ -135,6 +135,14 @@ export async function compressImage(file: File, max = 640, quality = 0.8): Promi
   );
 }
 
+/** Supprime du stockage l'ancien fichier d'une photo remplacée ou retirée (rend son lien inutilisable). */
+export async function removeStoredPhoto(url: string | null | undefined): Promise<void> {
+  if (!url) return;
+  const m = url.match(/\/object\/sign\/player-photos\/([^?]+)/);
+  if (!m?.[1]) return;
+  await supabase.storage.from("player-photos").remove([decodeURIComponent(m[1])]);
+}
+
 /** Envoie une image compressée dans le stockage et renvoie une URL longue durée. */
 export async function uploadPhoto(file: File, folder: string): Promise<string> {
   const blob = await compressImage(file);

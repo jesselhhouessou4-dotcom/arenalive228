@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { playersQuery, teamQuery, uploadPhoto } from "@/lib/queries";
+import { playersQuery, removeStoredPhoto, teamQuery, uploadPhoto } from "@/lib/queries";
 import { AdminGate, BackLink, errMsg } from "@/components/admin-ui";
 import { ErrorBox, LoadingList, PlayerAvatar, Section, Spinner, TeamBadge } from "@/components/common";
 import { Button } from "@/components/ui/button";
@@ -79,7 +79,9 @@ function PlayerRow({ p, sport, onChange }: { p: Player; sport: string; onChange:
     if (!file) return;
     setBusy(true);
     try {
+      const old = p.photo_url;
       await upd({ photo_url: await uploadPhoto(file, p.team_id) });
+      await removeStoredPhoto(old);
       toast.success("Photo mise à jour");
     } catch (e) {
       toast.error(errMsg(e));

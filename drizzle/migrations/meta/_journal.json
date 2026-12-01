@@ -29,6 +29,13 @@
       "when": 1794187969294,
       "tag": "0003_officials_coaches",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796149823226,
+      "tag": "0004_harden_roles_and_functions",
+      "breakpoints": true
     }
   ]
 }

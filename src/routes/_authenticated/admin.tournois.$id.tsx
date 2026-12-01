@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ChevronRight, Pencil, Plus, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { matchesQuery, teamsQuery, tournamentQuery, uploadPhoto } from "@/lib/queries";
+import { matchesQuery, teamsQuery, tournamentQuery, removeStoredPhoto, uploadPhoto } from "@/lib/queries";
 import { AdminGate, BackLink, errMsg } from "@/components/admin-ui";
 import { TournamentDialog } from "@/components/TournamentDialog";
 import { Empty, ErrorBox, LoadingList, MatchCard, Section, TeamBadge } from "@/components/common";
@@ -141,6 +141,7 @@ export function TeamDialog({ tournamentId, team, onDone, trigger }: { tournament
     const res = team ? await supabase.from("teams").update(payload).eq("id", team.id) : await supabase.from("teams").insert(payload);
     setBusy(false);
     if (res.error) return toast.error(errMsg(res.error));
+    if (team?.logo_url && team.logo_url !== payload.logo_url) await removeStoredPhoto(team.logo_url);
     toast.success(team ? "Équipe modifiée" : "Équipe créée");
     setOpen(false);
     onDone();

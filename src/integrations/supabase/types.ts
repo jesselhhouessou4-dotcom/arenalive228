@@ -14,100 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      event_registrations: {
-        Row: {
-          created_at: string
-          event_id: string
-          id: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          event_id: string
-          id?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          event_id?: string
-          id?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "event_registrations_event_id_fkey"
-            columns: ["event_id"]
-            isOneToOne: false
-            referencedRelation: "events"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      events: {
-        Row: {
-          color_background: string
-          color_primary: string
-          color_secondary: string
-          created_at: string
-          created_by: string | null
-          description: string
-          ends_at: string | null
-          external_path: string | null
-          id: string
-          kind: string
-          location: string | null
-          logo_url: string | null
-          max_participants: number | null
-          registration_enabled: boolean
-          starts_at: string
-          status: string
-          title: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          color_background?: string
-          color_primary?: string
-          color_secondary?: string
-          created_at?: string
-          created_by?: string | null
-          description?: string
-          ends_at?: string | null
-          external_path?: string | null
-          id?: string
-          kind?: string
-          location?: string | null
-          logo_url?: string | null
-          max_participants?: number | null
-          registration_enabled?: boolean
-          starts_at: string
-          status?: string
-          title: string
-          updated_at?: string
-        }
-        Update: {
-          color_background?: string
-          color_primary?: string
-          color_secondary?: string
-          created_at?: string
-          created_by?: string | null
-          description?: string
-          ends_at?: string | null
-          external_path?: string | null
-          id?: string
-          kind?: string
-          location?: string | null
-          logo_url?: string | null
-          max_participants?: number | null
-          registration_enabled?: boolean
-          starts_at?: string
-          status?: string
-          title?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       lineups: {
         Row: {
           id: string
@@ -434,9 +340,6 @@ export type Database = {
       }
       profiles: {
         Row: {
-          blocked_at: string | null
-          blocked_by: string | null
-          blocked_reason: string | null
           created_at: string
           display_name: string | null
           email: string | null
@@ -444,18 +347,12 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          blocked_at?: string | null
-          blocked_by?: string | null
-          blocked_reason?: string | null
           created_at?: string
           display_name?: string | null
           email?: string | null
           id: string
         }
         Update: {
-          blocked_at?: string | null
-          blocked_by?: string | null
-          blocked_reason?: string | null
           created_at?: string
           display_name?: string | null
           email?: string | null
@@ -747,15 +644,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      block_user: {
-        Args: { p_reason?: string; p_user: string }
-        Returns: undefined
-      }
-      event_participant_count: { Args: { p_event: string }; Returns: number }
-      is_blocked: { Args: { _user_id: string }; Returns: boolean }
-      join_event: { Args: { p_event: string }; Returns: undefined }
-      leave_event: { Args: { p_event: string }; Returns: undefined }
-      unblock_user: { Args: { p_user: string }; Returns: undefined }
       close_open_pause: {
         Args: { _at: string; _match_id: string }
         Returns: number
@@ -830,7 +718,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "marqueur" | "super_admin"
+      app_role: "admin" | "marqueur"
       event_type:
         | "debut_match"
         | "changement_periode"
@@ -996,7 +884,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "marqueur", "super_admin"],
+      app_role: ["admin", "marqueur"],
       event_type: [
         "debut_match",
         "changement_periode",

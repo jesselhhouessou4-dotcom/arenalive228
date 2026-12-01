@@ -9,6 +9,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { user, isAdmin, isScorer } = useAuth();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const isLive = path.startsWith("/admin/live");
+  // La page publique du jeu de Noël a son propre cadre (voir routes/santa.tsx).
+  if (path === "/santa" || path.startsWith("/santa/")) return <>{children}</>;
 
   const nav = [
     { to: "/", label: "Accueil", icon: Home, active: path === "/" },

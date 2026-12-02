@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_permissions: {
+        Row: {
+          can_grant_admin: boolean
+          can_manage_events: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          can_grant_admin?: boolean
+          can_manage_events?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          can_grant_admin?: boolean
+          can_manage_events?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_permissions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_registrations: {
         Row: {
           created_at: string
@@ -782,6 +812,10 @@ export type Database = {
         Returns: number
       }
       event_participant_count: { Args: { p_event: string }; Returns: number }
+      has_admin_permission: {
+        Args: { _perm: string; _user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

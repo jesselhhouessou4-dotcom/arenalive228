@@ -71,6 +71,13 @@
       "when": 1796162133539,
       "tag": "0009_events_and_user_blocking",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796171087256,
+      "tag": "0010_super_admin_permissions_santa_twice",
+      "breakpoints": true
     }
   ]
 }

@@ -20,12 +20,29 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { EVENT_STATUS_LABEL, eventPhase, type EventStatus } from "@/lib/events";
-import { allEventsQuery, allRegistrationCountsQuery, deleteEventLogoByUrl, type EventRow } from "@/lib/queries";
+import { useAuth } from "@/lib/auth";
+import {
+  allEventsQuery,
+  allRegistrationCountsQuery,
+  deleteEventLogoByUrl,
+  type EventRow,
+} from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/admin/evenements")({
-  head: () => ({ meta: [{ title: "Admin — événements" }, { name: "description", content: "Création et gestion des événements." }] }),
+  head: () => ({
+    meta: [
+      { title: "Admin — événements" },
+      { name: "description", content: "Création et gestion des événements." },
+    ],
+  }),
   component: () => (
     <AdminGate>
       <AdminEvents />
@@ -34,6 +51,7 @@ export const Route = createFileRoute("/_authenticated/admin/evenements")({
 });
 
 function AdminEvents() {
+  const { canManageEvents } = useAuth();
   const qc = useQueryClient();
   const events = useQuery(allEventsQuery());
   const counts = useQuery(allRegistrationCountsQuery());
@@ -63,10 +81,13 @@ function AdminEvents() {
       <BackLink to="/admin">Espace admin</BackLink>
       <div className="flex items-center justify-between gap-3">
         <h1 className="font-display text-3xl font-extrabold uppercase">Événements</h1>
-        <EventDialog onDone={refresh} />
+        {canManageEvents && <EventDialog onDone={refresh} />}
       </div>
       <p className="text-sm text-muted-foreground">
-        Un événement publié apparaît dans la page « Événements » du site. Un brouillon n'est visible que par les administrateurs.
+        Un événement publié apparaît dans la page « Événements » du site. Un brouillon n'est visible
+        que par les administrateurs.
+        {!canManageEvents &&
+          " Tu peux consulter les événements ; seul un super admin (ou un admin qu'il autorise) peut les créer ou les modifier."}
       </p>
 
       {events.isLoading ? (
@@ -84,8 +105,14 @@ function AdminEvents() {
                 <p className="truncate font-semibold">{e.title}</p>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <PhaseBadge phase={eventPhase(e)} />
-                  <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold">{EVENT_STATUS_LABEL[e.status as EventStatus]}</span>
-                  {e.kind === "santa" && <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold">Jeu</span>}
+                  <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold">
+                    {EVENT_STATUS_LABEL[e.status as EventStatus]}
+                  </span>
+                  {e.kind === "santa" && (
+                    <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold">
+                      Jeu
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-muted-foreground">{formatDate(e.starts_at)}</p>
               </div>
@@ -96,23 +123,27 @@ function AdminEvents() {
               )}
             </div>
             <div className="flex flex-wrap gap-2">
-              <EventDialog
-                initial={e}
-                onDone={refresh}
-                trigger={
-                  <Button variant="secondary" size="sm">
-                    <Pencil className="h-4 w-4" /> Modifier
-                  </Button>
-                }
-              />
-              {e.status === "publie" ? (
-                <Button variant="ghost" size="sm" onClick={() => setStatus(e, "brouillon")}>
-                  <EyeOff className="h-4 w-4" /> Masquer
-                </Button>
-              ) : (
-                <Button variant="ghost" size="sm" onClick={() => setStatus(e, "publie")}>
-                  <Eye className="h-4 w-4" /> Publier
-                </Button>
+              {canManageEvents && (
+                <>
+                  <EventDialog
+                    initial={e}
+                    onDone={refresh}
+                    trigger={
+                      <Button variant="secondary" size="sm">
+                        <Pencil className="h-4 w-4" /> Modifier
+                      </Button>
+                    }
+                  />
+                  {e.status === "publie" ? (
+                    <Button variant="ghost" size="sm" onClick={() => setStatus(e, "brouillon")}>
+                      <EyeOff className="h-4 w-4" /> Masquer
+                    </Button>
+                  ) : (
+                    <Button variant="ghost" size="sm" onClick={() => setStatus(e, "publie")}>
+                      <Eye className="h-4 w-4" /> Publier
+                    </Button>
+                  )}
+                </>
               )}
               {e.kind === "santa" ? (
                 <Button asChild variant="ghost" size="sm">
@@ -121,23 +152,27 @@ function AdminEvents() {
               ) : (
                 <>
                   <Participants event={e} />
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="sm" aria-label={`Supprimer ${e.title}`}>
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Supprimer « {e.title} » ?</AlertDialogTitle>
-                        <AlertDialogDescription>L'événement et toutes ses inscriptions seront supprimés définitivement.</AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Annuler</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => remove(e)}>Supprimer</AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  {canManageEvents && (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="sm" aria-label={`Supprimer ${e.title}`}>
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Supprimer « {e.title} » ?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            L'événement et toutes ses inscriptions seront supprimés définitivement.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Annuler</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => remove(e)}>Supprimer</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  )}
                 </>
               )}
             </div>
@@ -155,11 +190,18 @@ function Participants({ event }: { event: EventRow }) {
     queryKey: ["event-registrations", "list", event.id],
     enabled: open,
     queryFn: async () => {
-      const regs = await supabase.from("event_registrations").select("user_id, created_at").eq("event_id", event.id).order("created_at");
+      const regs = await supabase
+        .from("event_registrations")
+        .select("user_id, created_at")
+        .eq("event_id", event.id)
+        .order("created_at");
       if (regs.error) throw regs.error;
       const ids = (regs.data ?? []).map((r) => r.user_id);
       if (!ids.length) return [];
-      const profiles = await supabase.from("profiles").select("id, display_name, email").in("id", ids);
+      const profiles = await supabase
+        .from("profiles")
+        .select("id, display_name, email")
+        .in("id", ids);
       if (profiles.error) throw profiles.error;
       const byId = new Map((profiles.data ?? []).map((p) => [p.id, p]));
       return (regs.data ?? []).map((r) => ({ ...r, profile: byId.get(r.user_id) }));

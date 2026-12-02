@@ -1,14 +1,11 @@
-# YOU ARE SANTA — installation (3 étapes)
+# Correctif — logos d'équipes publics
 
-1. **Base de données** : ouvre Supabase → SQL Editor → colle tout le contenu de
-   `drizzle/migrations/0007_you_are_santa.sql` (après la 0006) → Run.
-2. **Code** : copie les dossiers `src/` et `drizzle/` à la racine de ton dépôt GitHub
-   (les 2 fichiers `AppShell.tsx` et `admin.index.tsx` REMPLACENT les anciens ; ils ne changent que quelques lignes).
-   Ne touche pas à `routeTree.gen.ts` : il se régénère tout seul. Commit + push → Lovable se synchronise.
-3. **Utilisation** : connecte-toi admin → « You Are Santa » : génère le calendrier (dernier jour de cours),
-   crée les classes, colle les listes, clique « Calculer les tirages », envoie le « Message » WhatsApp à chaque classe.
-   Les élèves jouent sur `/santa`.
+1. **Supabase** → SQL Editor → colle et lance `drizzle/migrations/0008_logos_publics.sql` (une seule fois).
+2. **Dépôt GitHub** : ajoute `src/lib/logo-upload.ts` (nouveau fichier) et remplace
+   `src/routes/_authenticated/admin.tournois.$id.tsx` par la version fournie
+   (seules 2 lignes changent : l'import `uploadLogo` et l'appel dans `pickLogo`). Commit + push.
+3. **Logos déjà envoyés** : ils continuent de s'afficher (lien signé valable 10 ans) mais ne sont pas publics.
+   Pour les rendre publics : Admin → Tournoi → équipe → « Choisir un logo » → renvoie l'image.
 
-Limites honnêtes : non exécuté dans Lovable ici (seuls la base et la logique pure ont été testés) ; pas de lecture
-automatique de capture d'écran (colle la liste) ; un appareil par élève ; un admin ayant accès direct à Supabase
-pourrait techniquement voir les tirages. Ne partage jamais le fichier `.env`.
+Ce qui change : les nouveaux logos vont dans un dossier public « team-logos » (2 Mo max, jpeg/png/webp) avec
+un lien permanent ; seuls les admins peuvent en ajouter, remplacer ou supprimer. Les photos de joueurs restent privées.

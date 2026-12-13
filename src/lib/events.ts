@@ -6,7 +6,7 @@
 import type { CSSProperties } from "react";
 
 export type EventStatus = "brouillon" | "publie" | "archive";
-export type EventKind = "standard" | "santa";
+export type EventKind = "standard" | "santa" | "marche_noel";
 export type EventPhase = "a_venir" | "en_cours" | "termine";
 
 export type EventLike = {
@@ -103,7 +103,7 @@ export function joinState(
   opts: { loggedIn: boolean; blocked: boolean; alreadyRegistered: boolean },
   now: Date = new Date(),
 ): JoinState {
-  if (ev.kind === "santa") return { canJoin: false, reason: "Ce jeu se joue sur sa propre page." };
+  if (ev.kind !== "standard") return { canJoin: false, reason: "Ce jeu se joue sur sa propre page." };
   if (opts.alreadyRegistered) return { canJoin: false, reason: "Tu es déjà inscrit." };
   if (!opts.loggedIn) return { canJoin: false, reason: "Connecte-toi pour participer." };
   if (opts.blocked) return { canJoin: false, reason: "Ton compte est bloqué." };

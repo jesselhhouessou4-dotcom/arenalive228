@@ -108,7 +108,7 @@ function AdminEvents() {
                   <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold">
                     {EVENT_STATUS_LABEL[e.status as EventStatus]}
                   </span>
-                  {e.kind === "santa" && (
+                  {e.kind !== "standard" && (
                     <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold">
                       Jeu
                     </span>
@@ -116,7 +116,7 @@ function AdminEvents() {
                 </div>
                 <p className="text-xs text-muted-foreground">{formatDate(e.starts_at)}</p>
               </div>
-              {e.kind !== "santa" && (
+              {e.kind === "standard" && (
                 <span className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Users className="h-3.5 w-3.5" /> {counts.data?.[e.id] ?? 0}
                 </span>
@@ -148,6 +148,10 @@ function AdminEvents() {
               {e.kind === "santa" ? (
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/admin/santa">Gérer le jeu</Link>
+                </Button>
+              ) : e.kind === "marche_noel" ? (
+                <Button asChild variant="ghost" size="sm">
+                  <Link to="/admin/marche-de-noel">Gérer le jeu</Link>
                 </Button>
               ) : (
                 <>

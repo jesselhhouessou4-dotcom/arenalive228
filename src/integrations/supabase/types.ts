@@ -603,6 +603,7 @@ export type Database = {
           full_name: string
           id: string
           id_sex: number | null
+          invite_code: string | null
           locked_until: string | null
           pin_hash: string | null
           token_hash: string | null
@@ -617,6 +618,7 @@ export type Database = {
           full_name: string
           id?: string
           id_sex?: number | null
+          invite_code?: string | null
           locked_until?: string | null
           pin_hash?: string | null
           token_hash?: string | null
@@ -630,6 +632,7 @@ export type Database = {
           full_name?: string
           id?: string
           id_sex?: number | null
+          invite_code?: string | null
           locked_until?: string | null
           pin_hash?: string | null
           token_hash?: string | null
@@ -848,12 +851,14 @@ export type Database = {
         Args: {
           p_class_code?: string
           p_class_id: string
+          p_invite_code?: string
           p_pin: string
           p_student_id: string
         }
         Returns: Json
       }
       santa_me: { Args: { p_token: string }; Returns: Json }
+      santa_random_invite: { Args: Record<PropertyKey, never>; Returns: string }
       santa_reveal: {
         Args: { p_round_id: string; p_token: string }
         Returns: Json
@@ -877,6 +882,7 @@ export type Database = {
           full_name: string
           id: string
           id_sex: number | null
+          invite_code: string | null
           locked_until: string | null
           pin_hash: string | null
           token_hash: string | null

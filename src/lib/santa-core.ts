@@ -9,7 +9,7 @@ export type RoundKind = "semaine" | "noel";
 export type RoundState = "a_venir" | "ouvert" | "tire" | "pas_pret";
 
 export type SantaClass = { id: string; name: string; join_code: string; created_at: string };
-export type SantaStudent = { id: string; class_id: string; full_name: string; active: boolean; claimed_at: string | null };
+export type SantaStudent = { id: string; class_id: string; full_name: string; active: boolean; claimed_at: string | null; invite_code?: string | null };
 export type SantaRound = {
   id: string;
   label: string;
@@ -30,7 +30,7 @@ export type RevealResult = { round_id: string; label: string; kind: RoundKind; b
 export type RosterEntry = { id: string; full_name: string; claimed: boolean };
 export type LoginResult =
   | { ok: true; token: string; student_id: string; full_name: string; class_id: string; class_name: string; first_login: boolean }
-  | { ok: false; error: "pin_format" | "code_classe" | "introuvable" | "pin" | "verrouille"; remaining?: number; until?: string };
+  | { ok: false; error: "pin_format" | "code_classe" | "code_invitation" | "introuvable" | "pin" | "verrouille"; remaining?: number; until?: string };
 
 // ───────────────────────── Erreurs lisibles ─────────────────────────
 export function santaErr(e: unknown): string {
@@ -47,6 +47,8 @@ export function loginErrorMessage(r: Extract<LoginResult, { ok: false }>): strin
   switch (r.error) {
     case "pin_format":
       return "Ton code personnel doit contenir 4 à 6 chiffres.";
+    case "code_invitation":
+      return "Code d'invitation incorrect. Demande le tien à ton admin.";
     case "code_classe":
       return "Le code de classe est incorrect.";
     case "introuvable":

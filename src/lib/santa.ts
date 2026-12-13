@@ -18,8 +18,8 @@ async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise
 }
 export const santaClassesPublic = () => rpc<{ id: string; name: string }[]>("santa_classes_public");
 export const santaRoster = (classId: string, classCode: string) => rpc<RosterEntry[]>("santa_roster", { p_class_id: classId, p_class_code: classCode });
-export const santaLogin = (classId: string, studentId: string, pin: string, classCode?: string) =>
-  rpc<LoginResult>("santa_login", { p_class_id: classId, p_student_id: studentId, p_pin: pin, p_class_code: classCode ?? null });
+export const santaLogin = (classId: string, studentId: string, pin: string, classCode?: string, inviteCode?: string) =>
+  rpc<LoginResult>("santa_login", { p_class_id: classId, p_student_id: studentId, p_pin: pin, p_class_code: classCode ?? null, p_invite_code: inviteCode ?? null });
 export const santaMe = (token: string) => rpc<MyDashboard>("santa_me", { p_token: token });
 export const santaReveal = (token: string, roundId: string) => rpc<RevealResult>("santa_reveal", { p_token: token, p_round_id: roundId });
 export const santaGenerate = (classId: string) => rpc<number>("santa_generate_assignments", { p_class_id: classId });

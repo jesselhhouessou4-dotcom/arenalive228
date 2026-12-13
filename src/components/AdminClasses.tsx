@@ -51,7 +51,7 @@ import {
 } from "@/lib/santa";
 
 type Assignment = { round_id: string; giver_id: string; drawn_at: string | null };
-const STUDENT_COLS = "id,class_id,full_name,active,claimed_at"; // jamais pin_hash / token_hash
+const STUDENT_COLS = "id,class_id,full_name,active,claimed_at,invite_code"; // jamais pin_hash / token_hash
 
 function useSantaData() {
   return useQuery({
@@ -465,7 +465,20 @@ function ClassCard({
               >
                 {s.full_name}
               </span>
-              {s.claimed_at && <span className="text-[10px] text-muted-foreground">PIN créé</span>}
+              {s.claimed_at ? (
+                <span className="text-[10px] text-muted-foreground">PIN créé</span>
+              ) : (
+                s.invite_code && (
+                  <button
+                    type="button"
+                    title="Code d'invitation à remettre à l'élève (cliquer pour copier)"
+                    onClick={() => copy(s.invite_code!, "Code d'invitation copié")}
+                    className="shrink-0 rounded bg-secondary px-1.5 py-0.5 font-mono text-[11px] tracking-wider"
+                  >
+                    {s.invite_code}
+                  </button>
+                )
+              )}
               <Switch
                 checked={s.active}
                 aria-label="Actif"

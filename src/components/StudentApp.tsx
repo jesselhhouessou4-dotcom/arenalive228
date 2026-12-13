@@ -68,6 +68,7 @@ function LoginFlow({ onLoggedIn }: { onLoggedIn: (s: SantaSession) => void }) {
   const [search, setSearch] = useState("");
   const [pin, setPin] = useState("");
   const [pin2, setPin2] = useState("");
+  const [invite, setInvite] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const classes = useQuery({ queryKey: ["santa-classes"], queryFn: santaClassesPublic, staleTime: 60_000 });
@@ -83,7 +84,7 @@ function LoginFlow({ onLoggedIn }: { onLoggedIn: (s: SantaSession) => void }) {
   });
 
   const loginMut = useMutation({
-    mutationFn: () => santaLogin(cls!.id, who!.id, pin, code),
+    mutationFn: () => santaLogin(cls!.id, who!.id, pin, code, invite),
     onSuccess: (r) => {
       if (!r.ok) return setError(loginErrorMessage(r));
       onLoggedIn({ token: r.token, full_name: r.full_name, class_name: r.class_name });
@@ -97,7 +98,7 @@ function LoginFlow({ onLoggedIn }: { onLoggedIn: (s: SantaSession) => void }) {
   }, [roster, search]);
 
   const firstTime = who ? !who.claimed : false;
-  const pinOk = /^[0-9]{4,6}$/.test(pin) && (!firstTime || pin === pin2);
+  const pinOk = /^[0-9]{4,6}$/.test(pin) && (!firstTime || (pin === pin2 && invite.trim().length >= 6));
 
   function back(to: Step) {
     setError(null);
@@ -212,7 +213,7 @@ function LoginFlow({ onLoggedIn }: { onLoggedIn: (s: SantaSession) => void }) {
           <h2 className="font-display text-xl font-bold uppercase">{firstTime ? "4 · Crée ton code" : "4 · Ton code personnel"}</h2>
           <p className="text-sm text-white/70">
             <b className="text-[#D9C2F8]">{who.full_name}</b>
-            {firstTime ? " — choisis 4 à 6 chiffres. Retiens-les : tu en auras besoin pour te reconnecter, et personne d'autre ne doit les connaître." : " — entre ton code personnel."}
+            {firstTime ? " — entre le code d'invitation donné par ton admin, puis choisis 4 à 6 chiffres. Retiens-les : tu en auras besoin pour te reconnecter, et personne d'autre ne doit les connaître." : " — entre ton code personnel."}
           </p>
           <form
             className="space-y-3"
@@ -223,6 +224,16 @@ function LoginFlow({ onLoggedIn }: { onLoggedIn: (s: SantaSession) => void }) {
               loginMut.mutate();
             }}
           >
+            {firstTime && (
+              <input
+                className={cn(santaInput, "text-center font-display text-2xl uppercase tracking-[0.3em]")}
+                value={invite}
+                onChange={(e) => setInvite(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))}
+                placeholder="Code d'invitation"
+                autoComplete="off"
+                aria-label="Code d'invitation personnel"
+              />
+            )}
             <input
               className={cn(santaInput, "text-center font-display text-3xl tracking-[0.5em]")}
               value={pin}

@@ -423,6 +423,117 @@ export type Database = {
           },
         ]
       }
+      mdn_assignments: {
+        Row: {
+          giver_id: string
+          id: string
+          receiver_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          giver_id: string
+          id?: string
+          receiver_id: string
+        }
+        Update: {
+          giver_id?: string
+          id?: string
+          receiver_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mdn_assignments_giver_id_fkey"
+            columns: ["giver_id"]
+            isOneToOne: true
+            referencedRelation: "mdn_participants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mdn_assignments_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: true
+            referencedRelation: "mdn_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mdn_participants: {
+        Row: {
+          class_name: string
+          created_at: string
+          description: string
+          failed_attempts: number
+          full_name: string
+          id: string
+          locked_until: string | null
+          photo_consent: boolean
+          photo_path: string | null
+          pin_hash: string
+          token_hash: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          class_name: string
+          created_at?: string
+          description: string
+          failed_attempts?: number
+          full_name: string
+          id?: string
+          locked_until?: string | null
+          photo_consent: boolean
+          photo_path?: string | null
+          pin_hash: string
+          token_hash?: string | null
+        }
+        Update: {
+          class_name?: string
+          created_at?: string
+          description?: string
+          failed_attempts?: number
+          full_name?: string
+          id?: string
+          locked_until?: string | null
+          photo_consent?: boolean
+          photo_path?: string | null
+          pin_hash?: string
+          token_hash?: string | null
+        }
+        Relationships: []
+      }
+      mdn_settings: {
+        Row: {
+          draw_done_at: string | null
+          hint1_unlocked_at: string | null
+          hint2_unlocked_at: string | null
+          hint3_unlocked_at: string | null
+          hints_unlocked: number
+          id: number
+          registration_closes_at: string
+          registration_opens_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          draw_done_at?: string | null
+          hint1_unlocked_at?: string | null
+          hint2_unlocked_at?: string | null
+          hint3_unlocked_at?: string | null
+          hints_unlocked?: number
+          id?: number
+          registration_closes_at: string
+          registration_opens_at?: string
+        }
+        Update: {
+          draw_done_at?: string | null
+          hint1_unlocked_at?: string | null
+          hint2_unlocked_at?: string | null
+          hint3_unlocked_at?: string | null
+          hints_unlocked?: number
+          id?: number
+          registration_closes_at?: string
+          registration_opens_at?: string
+        }
+        Relationships: []
+      }
       players: {
         Row: {
           created_at: string
@@ -830,6 +941,77 @@ export type Database = {
       is_match_scorer: { Args: { _match_id: string }; Returns: boolean }
       join_event: { Args: { p_event: string }; Returns: undefined }
       leave_event: { Args: { p_event: string }; Returns: undefined }
+      mdn_admin_delete_participant: { Args: { p_id: string }; Returns: string }
+      mdn_cancel: { Args: { p_token: string }; Returns: Json }
+      mdn_confirm_photo: {
+        Args: { p_path: string; p_token: string }
+        Returns: undefined
+      }
+      mdn_delete_all_data: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      mdn_get_me: { Args: { p_token: string }; Returns: Json }
+      mdn_login: { Args: { p_name: string; p_pin: string }; Returns: Json }
+      mdn_my_target: { Args: { p_token: string }; Returns: Json }
+      mdn_name_in_description: {
+        Args: { p_desc: string; p_name: string }
+        Returns: string
+      }
+      mdn_norm: { Args: { t: string }; Returns: string }
+      mdn_participant_from_token: {
+        Args: { p_token: string }
+        Returns: {
+          class_name: string
+          created_at: string
+          description: string
+          failed_attempts: number
+          full_name: string
+          id: string
+          locked_until: string | null
+          photo_consent: boolean
+          photo_path: string | null
+          pin_hash: string
+          token_hash: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "mdn_participants"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      mdn_phase: { Args: Record<PropertyKey, never>; Returns: string }
+      mdn_photo_path_for: {
+        Args: { p_token: string; p_which: string }
+        Returns: string
+      }
+      mdn_prepare_photo: { Args: { p_token: string }; Returns: string }
+      mdn_public_status: { Args: Record<PropertyKey, never>; Returns: Json }
+      mdn_register: {
+        Args: {
+          p_class: string
+          p_consent: boolean
+          p_description: string
+          p_name: string
+          p_pin: string
+        }
+        Returns: Json
+      }
+      mdn_relock_last_hint: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      mdn_run_draw: { Args: Record<PropertyKey, never>; Returns: number }
+      mdn_set_closing_date: { Args: { p_closes: string }; Returns: undefined }
+      mdn_unlock_next_hint: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      mdn_update_me: {
+        Args: { p_class: string; p_description: string; p_token: string }
+        Returns: Json
+      }
       pause_match: {
         Args: { _match_id: string; _reason: string }
         Returns: undefined

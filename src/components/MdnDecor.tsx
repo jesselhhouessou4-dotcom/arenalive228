@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MDN_COLORS } from "@/lib/mdn";
 import { cn } from "@/lib/utils";
+import belbsLogo from "@/assets/belbs-logo.png.asset.json";
 
 const BULBS = ["#d8c0fa", "#ffffff", "#7bd16b", "#ffd966", "#d8c0fa", "#ff8a8a"];
 const AWNING_RED = "#c8202a";
@@ -105,7 +106,7 @@ export function OutlinedTitle({
   );
 }
 
-/** Logo BeLBS (fichier public/belbs-logo.png) ; si le fichier manque, le nom en lettres. */
+/** Logo BeLBS (fichier sur le CDN) ; si l'image manque, le nom en lettres. */
 function BelbsLogo() {
   const [failed, setFailed] = useState(false);
   if (failed)
@@ -119,7 +120,7 @@ function BelbsLogo() {
     );
   return (
     <img
-      src="/belbs-logo.png"
+      src={belbsLogo.url}
       alt="BeLBS"
       className="h-20 w-auto max-w-[70vw] object-contain"
       onError={() => setFailed(true)}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MDN_COLORS } from "@/lib/mdn";
 import { cn } from "@/lib/utils";
-import belbsLogo from "@/assets/belbs-logo.png.asset.json";
+import belbsLogo from "@/assets/belbs-logo-v2.png.asset.json";
 
 const BULBS = ["#d8c0fa", "#ffffff", "#7bd16b", "#ffd966", "#d8c0fa", "#ff8a8a"];
 const AWNING_RED = "#c8202a";

@@ -457,6 +457,65 @@ export type Database = {
           },
         ]
       }
+      mdn_gift_ideas: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          photo_url: string | null
+          price_fcfa: number | null
+          sort_order: number
+          stand: string | null
+          title: string
+          updated_at: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          photo_url?: string | null
+          price_fcfa?: number | null
+          sort_order?: number
+          stand?: string | null
+          title: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          photo_url?: string | null
+          price_fcfa?: number | null
+          sort_order?: number
+          stand?: string | null
+          title?: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      mdn_gift_settings: {
+        Row: {
+          id: boolean
+          updated_at: string
+          whatsapp_number: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          updated_at?: string
+          whatsapp_number?: string
+        }
+        Update: {
+          id?: boolean
+          updated_at?: string
+          whatsapp_number?: string
+        }
+        Relationships: []
+      }
       mdn_participants: {
         Row: {
           class_name: string

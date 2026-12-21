@@ -108,7 +108,7 @@ export function validateGiftPhoto(file: { type: string; size: number }): string 
 export function giftPhotoPathFromUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   const m = url.match(/\/mdn-gifts\/([^?#]+)/);
-  return m ? decodeURIComponent(m[1]) : null;
+  return m?.[1] ? decodeURIComponent(m[1]) : null;
 }
 
 /** Idées visibles, dans l'ordre choisi puis de la plus récente à la plus ancienne. */

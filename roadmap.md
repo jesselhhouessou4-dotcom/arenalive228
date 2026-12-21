@@ -1,3 +1,7 @@
+# Idées cadeaux
+- [x] Corriger les erreurs de typage et ajouter les accès publics et admin.
+- [x] Vérifier les 15 tests et les liens publics sur téléphone, les liens admin connectés et l’ouverture du formulaire.
+
 # Match en direct
 - [x] Afficher les demi-terrains de basket séparément, migrer les positions et vérifier les déplacements sans modifier le football.
 - [x] Remplacer uniquement les terrains de composition par deux SVG et vérifier les déplacements en pourcentages sur ordinateur et mobile.

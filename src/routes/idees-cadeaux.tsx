@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { GiftIdeas } from "@/components/GiftIdeas";
 
 export const Route = createFileRoute("/idees-cadeaux")({
@@ -8,6 +8,8 @@ export const Route = createFileRoute("/idees-cadeaux")({
       { name: "description", content: "Des idées de cadeaux pour le tirage du Marché de Noël BeLBS × Vioum." },
       { property: "og:title", content: "Idées cadeaux — Marché de Noël" },
       { property: "og:description", content: "Des idées de cadeaux pour le tirage du Marché de Noël." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: GiftIdeasPage,
@@ -19,9 +21,9 @@ function GiftIdeasPage() {
     <div className="rounded-3xl px-4 py-6" style={{ background: "linear-gradient(180deg,#8a0f14,#5e080c)" }}>
       <GiftIdeas />
       <div className="mt-6 text-center">
-        <a href="/marche-de-noel" className="text-sm font-bold underline" style={{ color: "#d8c0fa" }}>
+        <Link to="/marche-de-noel" className="text-sm font-bold underline" style={{ color: "#d8c0fa" }}>
           ← Retour au tirage du Marché de Noël
-        </a>
+        </Link>
       </div>
     </div>
   );

@@ -75,7 +75,11 @@ export function GiftIdeasAdmin() {
     const i = list.findIndex((x) => x.id === idea.id);
     const j = i + dir;
     if (i < 0 || j < 0 || j >= list.length) return;
-    [list[i], list[j]] = [list[j], list[i]];
+    const current = list[i];
+    const neighbor = list[j];
+    if (!current || !neighbor) return;
+    list[i] = neighbor;
+    list[j] = current;
     try {
       await Promise.all(list.map((x, index) => (x.sort_order === index ? null : updateIdea(x.id, { sort_order: index }))).filter(Boolean));
       refresh();

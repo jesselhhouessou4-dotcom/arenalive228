@@ -62,8 +62,8 @@ function IdeaCard({ idea, whatsapp, participant }: { idea: GiftIdea; whatsapp: s
   const message = buildGiftMessage({
     title: idea.title,
     price_fcfa: idea.price_fcfa,
-    participantName: participant?.name,
-    participantClass: participant?.className,
+    participantName: participant?.name ?? null,
+    participantClass: participant?.className ?? null,
   });
   const price = formatPrice(idea.price_fcfa);
   return (

@@ -166,6 +166,9 @@ export function AdminMarcheDeNoel() {
     <div className="space-y-8">
       <div className="space-y-2">
         <BackLink to="/admin">Espace admin</BackLink>
+        <Button asChild variant="secondary" size="sm">
+          <Link to="/admin/idees-cadeaux">Gérer les idées cadeaux</Link>
+        </Button>
         <h1 className="font-display text-3xl font-extrabold uppercase">
           Le tirage du Marché de Noël
         </h1>

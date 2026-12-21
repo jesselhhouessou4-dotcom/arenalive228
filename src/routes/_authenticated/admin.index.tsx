@@ -17,6 +17,8 @@ export const Route = createFileRoute("/_authenticated/admin/")({
       { name: "description", content: "Gestion des tournois, équipes, joueurs et matchs." },
       { property: "og:title", content: "Espace admin" },
       { property: "og:description", content: "Gestion des tournois et des matchs." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (
@@ -133,6 +135,11 @@ function AdminHome() {
             <ShoppingBag className="h-5 w-5 text-primary" />
             <span className="flex-1 font-semibold">Le tirage du Marché de Noël</span>
             <ChevronRight className="h-5 w-5 text-muted-foreground" />
+          </Link>
+          <Link to="/admin/idees-cadeaux" className="flex items-center gap-3 rounded-2xl border bg-card p-4">
+            <Gift className="h-5 w-5 shrink-0 text-primary" />
+            <span className="min-w-0 flex-1 font-semibold">Idées cadeaux du Marché de Noël</span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
           </Link>
         </>
       )}

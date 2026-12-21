@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EvenementsRouteImport } from './routes/evenements'
+import { Route as IdeesCadeauxRouteImport } from './routes/idees-cadeaux'
 import { Route as MarcheDeNoelRouteImport } from './routes/marche-de-noel'
 import { Route as SantaRouteImport } from './routes/santa'
 import { Route as TournoisRouteImport } from './routes/tournois'
@@ -23,6 +24,7 @@ import { Route as MatchIdRouteImport } from './routes/match.$id'
 import { Route as TournoiIdRouteImport } from './routes/tournoi.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminEvenementsRouteImport } from './routes/_authenticated/admin.evenements'
+import { Route as AuthenticatedAdminIdeesCadeauxRouteImport } from './routes/_authenticated/admin.idees-cadeaux'
 import { Route as AuthenticatedAdminMarcheDeNoelRouteImport } from './routes/_authenticated/admin.marche-de-noel'
 import { Route as AuthenticatedAdminSantaRouteImport } from './routes/_authenticated/admin.santa'
 import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated/admin.utilisateurs'
@@ -48,6 +50,11 @@ const AuthRoute = AuthRouteImport.update({
 const EvenementsRoute = EvenementsRouteImport.update({
   id: '/evenements',
   path: '/evenements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdeesCadeauxRoute = IdeesCadeauxRouteImport.update({
+  id: '/idees-cadeaux',
+  path: '/idees-cadeaux',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarcheDeNoelRoute = MarcheDeNoelRouteImport.update({
@@ -101,6 +108,12 @@ const AuthenticatedAdminEvenementsRoute =
     path: '/admin/evenements',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminIdeesCadeauxRoute =
+  AuthenticatedAdminIdeesCadeauxRouteImport.update({
+    id: '/admin/idees-cadeaux',
+    path: '/admin/idees-cadeaux',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminMarcheDeNoelRoute =
   AuthenticatedAdminMarcheDeNoelRouteImport.update({
     id: '/admin/marche-de-noel',
@@ -147,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/evenements': typeof EvenementsRoute
+  '/idees-cadeaux': typeof IdeesCadeauxRoute
   '/marche-de-noel': typeof MarcheDeNoelRoute
   '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
@@ -156,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
   '/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
+  '/admin/idees-cadeaux': typeof AuthenticatedAdminIdeesCadeauxRoute
   '/admin/marche-de-noel': typeof AuthenticatedAdminMarcheDeNoelRoute
   '/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
@@ -169,6 +184,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/evenements': typeof EvenementsRoute
+  '/idees-cadeaux': typeof IdeesCadeauxRoute
   '/marche-de-noel': typeof MarcheDeNoelRoute
   '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
@@ -178,6 +194,7 @@ export interface FileRoutesByTo {
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
   '/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
+  '/admin/idees-cadeaux': typeof AuthenticatedAdminIdeesCadeauxRoute
   '/admin/marche-de-noel': typeof AuthenticatedAdminMarcheDeNoelRoute
   '/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
@@ -193,6 +210,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/evenements': typeof EvenementsRoute
+  '/idees-cadeaux': typeof IdeesCadeauxRoute
   '/marche-de-noel': typeof MarcheDeNoelRoute
   '/santa': typeof SantaRoute
   '/tournois': typeof TournoisRoute
@@ -202,6 +220,7 @@ export interface FileRoutesById {
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
   '/_authenticated/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
+  '/_authenticated/admin/idees-cadeaux': typeof AuthenticatedAdminIdeesCadeauxRoute
   '/_authenticated/admin/marche-de-noel': typeof AuthenticatedAdminMarcheDeNoelRoute
   '/_authenticated/admin/santa': typeof AuthenticatedAdminSantaRoute
   '/_authenticated/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
@@ -217,6 +236,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/evenements'
+    | '/idees-cadeaux'
     | '/marche-de-noel'
     | '/santa'
     | '/tournois'
@@ -226,6 +246,7 @@ export interface FileRouteTypes {
     | '/match/$id'
     | '/tournoi/$id'
     | '/admin/evenements'
+    | '/admin/idees-cadeaux'
     | '/admin/marche-de-noel'
     | '/admin/santa'
     | '/admin/utilisateurs'
@@ -239,6 +260,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/evenements'
+    | '/idees-cadeaux'
     | '/marche-de-noel'
     | '/santa'
     | '/tournois'
@@ -248,6 +270,7 @@ export interface FileRouteTypes {
     | '/match/$id'
     | '/tournoi/$id'
     | '/admin/evenements'
+    | '/admin/idees-cadeaux'
     | '/admin/marche-de-noel'
     | '/admin/santa'
     | '/admin/utilisateurs'
@@ -262,6 +285,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/evenements'
+    | '/idees-cadeaux'
     | '/marche-de-noel'
     | '/santa'
     | '/tournois'
@@ -271,6 +295,7 @@ export interface FileRouteTypes {
     | '/match/$id'
     | '/tournoi/$id'
     | '/_authenticated/admin/evenements'
+    | '/_authenticated/admin/idees-cadeaux'
     | '/_authenticated/admin/marche-de-noel'
     | '/_authenticated/admin/santa'
     | '/_authenticated/admin/utilisateurs'
@@ -286,6 +311,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   EvenementsRoute: typeof EvenementsRoute
+  IdeesCadeauxRoute: typeof IdeesCadeauxRoute
   MarcheDeNoelRoute: typeof MarcheDeNoelRoute
   SantaRoute: typeof SantaRoute
   TournoisRoute: typeof TournoisRoute
@@ -324,6 +350,13 @@ declare module '@tanstack/react-router' {
       path: '/evenements'
       fullPath: '/evenements'
       preLoaderRoute: typeof EvenementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/idees-cadeaux': {
+      id: '/idees-cadeaux'
+      path: '/idees-cadeaux'
+      fullPath: '/idees-cadeaux'
+      preLoaderRoute: typeof IdeesCadeauxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marche-de-noel': {
@@ -396,6 +429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminEvenementsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/idees-cadeaux': {
+      id: '/_authenticated/admin/idees-cadeaux'
+      path: '/admin/idees-cadeaux'
+      fullPath: '/admin/idees-cadeaux'
+      preLoaderRoute: typeof AuthenticatedAdminIdeesCadeauxRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/marche-de-noel': {
       id: '/_authenticated/admin/marche-de-noel'
       path: '/admin/marche-de-noel'
@@ -450,6 +490,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminEvenementsRoute: typeof AuthenticatedAdminEvenementsRoute
+  AuthenticatedAdminIdeesCadeauxRoute: typeof AuthenticatedAdminIdeesCadeauxRoute
   AuthenticatedAdminMarcheDeNoelRoute: typeof AuthenticatedAdminMarcheDeNoelRoute
   AuthenticatedAdminSantaRoute: typeof AuthenticatedAdminSantaRoute
   AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
@@ -462,6 +503,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminEvenementsRoute: AuthenticatedAdminEvenementsRoute,
+  AuthenticatedAdminIdeesCadeauxRoute: AuthenticatedAdminIdeesCadeauxRoute,
   AuthenticatedAdminMarcheDeNoelRoute: AuthenticatedAdminMarcheDeNoelRoute,
   AuthenticatedAdminSantaRoute: AuthenticatedAdminSantaRoute,
   AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
@@ -480,6 +522,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   EvenementsRoute: EvenementsRoute,
+  IdeesCadeauxRoute: IdeesCadeauxRoute,
   MarcheDeNoelRoute: MarcheDeNoelRoute,
   SantaRoute: SantaRoute,
   TournoisRoute: TournoisRoute,

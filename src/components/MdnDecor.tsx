@@ -1,6 +1,7 @@
 // LE TIRAGE DU MARCHÉ DE NOËL — décor (guirlande lumineuse, auvent rayé) et écran d'ouverture.
 // Le logo Vioum n'apparaît QUE dans l'écran d'ouverture (MdnIntro), nulle part ailleurs.
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { MDN_COLORS } from "@/lib/mdn";
 import { cn } from "@/lib/utils";
 import belbsLogo from "@/assets/belbs-logo-v2.png.asset.json";
@@ -195,6 +196,9 @@ export function MdnIntro({ onEnter }: { onEnter: () => void }) {
         >
           Entrer
         </button>
+        <Link to="/idees-cadeaux" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/30 px-5 text-sm font-bold text-white hover:bg-white/10">
+          Voir les idées cadeaux
+        </Link>
       </div>
     </div>
   );

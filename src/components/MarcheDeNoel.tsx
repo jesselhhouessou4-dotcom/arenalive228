@@ -2,6 +2,7 @@
 // Écran d'ouverture → inscription / connexion → fiche → (après le tirage) « Trouve ta personne mystère ».
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import {
   Camera,
   Check,
@@ -150,6 +151,9 @@ function Frame({ children }: { children: ReactNode }) {
             Marché de Noël
           </OutlinedTitle>
         </header>
+        <Link to="/idees-cadeaux" className="flex h-11 items-center justify-center gap-2 rounded-xl border border-white/30 text-sm font-bold text-white hover:bg-white/10">
+          <Gift className="h-4 w-4" /> Voir les idées cadeaux
+        </Link>
         {children}
       </main>
     </div>

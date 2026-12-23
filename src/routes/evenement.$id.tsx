@@ -112,6 +112,12 @@ function EventPage() {
                 </Button>
                 {ev.kind === "santa" && <p className="text-center text-xs opacity-70">Tu auras besoin du nom de ta classe et de son code de classe.</p>}
                 {ev.kind === "marche_noel" && <p className="text-center text-xs opacity-70">Tu auras besoin de ton nom complet et d'un code personnel de 4 à 6 chiffres.</p>}
+                {ev.kind === "convaincre" && <p className="text-center text-xs opacity-70">Tu auras besoin du code de la partie donné par l'animateur.</p>}
+                {ev.kind === "convaincre" && isAdmin && (
+                  <Button asChild variant="secondary" className="w-full">
+                    <Link to="/admin/convaincre">Piloter la partie (admin)</Link>
+                  </Button>
+                )}
                 {ev.kind === "marche_noel" && isAdmin && (
                   <Button asChild variant="secondary" className="w-full">
                     <Link to="/admin/marche-de-noel">Gérer le tirage (admin)</Link>

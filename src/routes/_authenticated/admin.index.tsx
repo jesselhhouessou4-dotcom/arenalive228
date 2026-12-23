@@ -136,6 +136,11 @@ function AdminHome() {
             <span className="flex-1 font-semibold">Le tirage du Marché de Noël</span>
             <ChevronRight className="h-5 w-5 text-muted-foreground" />
           </Link>
+          <Link to="/admin/convaincre" className="flex items-center gap-3 rounded-2xl border bg-card p-4">
+            <Users className="h-5 w-5 shrink-0 text-primary" />
+            <span className="min-w-0 flex-1 font-semibold">Convaincre la majorité</span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+          </Link>
           <Link to="/admin/idees-cadeaux" className="flex items-center gap-3 rounded-2xl border bg-card p-4">
             <Gift className="h-5 w-5 shrink-0 text-primary" />
             <span className="min-w-0 flex-1 font-semibold">Idées cadeaux du Marché de Noël</span>

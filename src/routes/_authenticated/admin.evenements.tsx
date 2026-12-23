@@ -149,6 +149,10 @@ function AdminEvents() {
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/admin/santa">Gérer le jeu</Link>
                 </Button>
+              ) : e.kind === "convaincre" ? (
+                <Button asChild variant="ghost" size="sm">
+                  <Link to="/admin/convaincre">Gérer le jeu</Link>
+                </Button>
               ) : e.kind === "marche_noel" ? (
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/admin/marche-de-noel">Gérer le jeu</Link>

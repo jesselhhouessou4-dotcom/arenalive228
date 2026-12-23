@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ConvaincreLaMajoriteRouteImport } from './routes/convaincre-la-majorite'
 import { Route as EvenementsRouteImport } from './routes/evenements'
 import { Route as IdeesCadeauxRouteImport } from './routes/idees-cadeaux'
 import { Route as MarcheDeNoelRouteImport } from './routes/marche-de-noel'
@@ -23,6 +24,7 @@ import { Route as JoueurIdRouteImport } from './routes/joueur.$id'
 import { Route as MatchIdRouteImport } from './routes/match.$id'
 import { Route as TournoiIdRouteImport } from './routes/tournoi.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminConvaincreRouteImport } from './routes/_authenticated/admin.convaincre'
 import { Route as AuthenticatedAdminEvenementsRouteImport } from './routes/_authenticated/admin.evenements'
 import { Route as AuthenticatedAdminIdeesCadeauxRouteImport } from './routes/_authenticated/admin.idees-cadeaux'
 import { Route as AuthenticatedAdminMarcheDeNoelRouteImport } from './routes/_authenticated/admin.marche-de-noel'
@@ -45,6 +47,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConvaincreLaMajoriteRoute = ConvaincreLaMajoriteRouteImport.update({
+  id: '/convaincre-la-majorite',
+  path: '/convaincre-la-majorite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EvenementsRoute = EvenementsRouteImport.update({
@@ -102,6 +109,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminConvaincreRoute =
+  AuthenticatedAdminConvaincreRouteImport.update({
+    id: '/admin/convaincre',
+    path: '/admin/convaincre',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminEvenementsRoute =
   AuthenticatedAdminEvenementsRouteImport.update({
     id: '/admin/evenements',
@@ -159,6 +172,7 @@ const AuthenticatedAdminTournoisIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/convaincre-la-majorite': typeof ConvaincreLaMajoriteRoute
   '/evenements': typeof EvenementsRoute
   '/idees-cadeaux': typeof IdeesCadeauxRoute
   '/marche-de-noel': typeof MarcheDeNoelRoute
@@ -169,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/admin/convaincre': typeof AuthenticatedAdminConvaincreRoute
   '/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
   '/admin/idees-cadeaux': typeof AuthenticatedAdminIdeesCadeauxRoute
   '/admin/marche-de-noel': typeof AuthenticatedAdminMarcheDeNoelRoute
@@ -183,6 +198,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/convaincre-la-majorite': typeof ConvaincreLaMajoriteRoute
   '/evenements': typeof EvenementsRoute
   '/idees-cadeaux': typeof IdeesCadeauxRoute
   '/marche-de-noel': typeof MarcheDeNoelRoute
@@ -193,6 +209,7 @@ export interface FileRoutesByTo {
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/admin/convaincre': typeof AuthenticatedAdminConvaincreRoute
   '/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
   '/admin/idees-cadeaux': typeof AuthenticatedAdminIdeesCadeauxRoute
   '/admin/marche-de-noel': typeof AuthenticatedAdminMarcheDeNoelRoute
@@ -209,6 +226,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/convaincre-la-majorite': typeof ConvaincreLaMajoriteRoute
   '/evenements': typeof EvenementsRoute
   '/idees-cadeaux': typeof IdeesCadeauxRoute
   '/marche-de-noel': typeof MarcheDeNoelRoute
@@ -219,6 +237,7 @@ export interface FileRoutesById {
   '/joueur/$id': typeof JoueurIdRoute
   '/match/$id': typeof MatchIdRoute
   '/tournoi/$id': typeof TournoiIdRoute
+  '/_authenticated/admin/convaincre': typeof AuthenticatedAdminConvaincreRoute
   '/_authenticated/admin/evenements': typeof AuthenticatedAdminEvenementsRoute
   '/_authenticated/admin/idees-cadeaux': typeof AuthenticatedAdminIdeesCadeauxRoute
   '/_authenticated/admin/marche-de-noel': typeof AuthenticatedAdminMarcheDeNoelRoute
@@ -235,6 +254,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/convaincre-la-majorite'
     | '/evenements'
     | '/idees-cadeaux'
     | '/marche-de-noel'
@@ -245,6 +265,7 @@ export interface FileRouteTypes {
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/admin/convaincre'
     | '/admin/evenements'
     | '/admin/idees-cadeaux'
     | '/admin/marche-de-noel'
@@ -259,6 +280,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/convaincre-la-majorite'
     | '/evenements'
     | '/idees-cadeaux'
     | '/marche-de-noel'
@@ -269,6 +291,7 @@ export interface FileRouteTypes {
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/admin/convaincre'
     | '/admin/evenements'
     | '/admin/idees-cadeaux'
     | '/admin/marche-de-noel'
@@ -284,6 +307,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/convaincre-la-majorite'
     | '/evenements'
     | '/idees-cadeaux'
     | '/marche-de-noel'
@@ -294,6 +318,7 @@ export interface FileRouteTypes {
     | '/joueur/$id'
     | '/match/$id'
     | '/tournoi/$id'
+    | '/_authenticated/admin/convaincre'
     | '/_authenticated/admin/evenements'
     | '/_authenticated/admin/idees-cadeaux'
     | '/_authenticated/admin/marche-de-noel'
@@ -310,6 +335,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ConvaincreLaMajoriteRoute: typeof ConvaincreLaMajoriteRoute
   EvenementsRoute: typeof EvenementsRoute
   IdeesCadeauxRoute: typeof IdeesCadeauxRoute
   MarcheDeNoelRoute: typeof MarcheDeNoelRoute
@@ -343,6 +369,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/convaincre-la-majorite': {
+      id: '/convaincre-la-majorite'
+      path: '/convaincre-la-majorite'
+      fullPath: '/convaincre-la-majorite'
+      preLoaderRoute: typeof ConvaincreLaMajoriteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/evenements': {
@@ -422,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/convaincre': {
+      id: '/_authenticated/admin/convaincre'
+      path: '/admin/convaincre'
+      fullPath: '/admin/convaincre'
+      preLoaderRoute: typeof AuthenticatedAdminConvaincreRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/evenements': {
       id: '/_authenticated/admin/evenements'
       path: '/admin/evenements'
@@ -489,6 +529,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminConvaincreRoute: typeof AuthenticatedAdminConvaincreRoute
   AuthenticatedAdminEvenementsRoute: typeof AuthenticatedAdminEvenementsRoute
   AuthenticatedAdminIdeesCadeauxRoute: typeof AuthenticatedAdminIdeesCadeauxRoute
   AuthenticatedAdminMarcheDeNoelRoute: typeof AuthenticatedAdminMarcheDeNoelRoute
@@ -502,6 +543,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminConvaincreRoute: AuthenticatedAdminConvaincreRoute,
   AuthenticatedAdminEvenementsRoute: AuthenticatedAdminEvenementsRoute,
   AuthenticatedAdminIdeesCadeauxRoute: AuthenticatedAdminIdeesCadeauxRoute,
   AuthenticatedAdminMarcheDeNoelRoute: AuthenticatedAdminMarcheDeNoelRoute,
@@ -521,6 +563,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ConvaincreLaMajoriteRoute: ConvaincreLaMajoriteRoute,
   EvenementsRoute: EvenementsRoute,
   IdeesCadeauxRoute: IdeesCadeauxRoute,
   MarcheDeNoelRoute: MarcheDeNoelRoute,

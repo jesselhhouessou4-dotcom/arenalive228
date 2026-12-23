@@ -6,7 +6,7 @@
 import type { CSSProperties } from "react";
 
 export type EventStatus = "brouillon" | "publie" | "archive";
-export type EventKind = "standard" | "santa" | "marche_noel";
+export type EventKind = "standard" | "santa" | "marche_noel" | "convaincre";
 export type EventPhase = "a_venir" | "en_cours" | "termine";
 
 export type EventLike = {

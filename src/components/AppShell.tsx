@@ -14,6 +14,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   // La page publique du jeu de Noël a son propre cadre (voir routes/santa.tsx).
   if (path === "/santa" || path.startsWith("/santa/")) return <>{children}</>;
   // Idem pour la page publique du Marché de Noël (voir routes/marche-de-noel.tsx).
+  // Idem pour la page publique de Convaincre la majorité.
+  if (path === "/convaincre-la-majorite" || path.startsWith("/convaincre-la-majorite/")) return <>{children}</>;
   if (path === "/marche-de-noel" || path.startsWith("/marche-de-noel/")) return <>{children}</>;
 
   // Compte bloqué par un administrateur : plus rien n'est accessible, sauf la déconnexion.

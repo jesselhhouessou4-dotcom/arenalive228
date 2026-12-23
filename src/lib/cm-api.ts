@@ -1,7 +1,7 @@
 // CONVAINCRE LA MAJORITÉ — appels à la base (client non typé : les tables cm_* ne figurent pas dans le fichier généré types.ts).
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { cmErr, type CmChoice, type CmState } from "./cm";
+import { cmErr, type CmChoice, type CmScore, type CmState, type CmTick } from "./cm";
 
 export const cmDb = supabase as unknown as SupabaseClient;
 
@@ -19,3 +19,6 @@ export const cmJoin = (code: string, pseudo: string) =>
 export const cmState = (token: string) => cmRpc<CmState>("cm_state", { p_token: token });
 export const cmVote = (token: string, choice: CmChoice) =>
   cmRpc("cm_vote", { p_token: token, p_choice: choice });
+export const cmTick = () => cmRpc<CmTick>("cm_tick");
+export const cmScores = (token?: string) =>
+  cmRpc<CmScore[]>("cm_scores", token ? { p_token: token } : {});

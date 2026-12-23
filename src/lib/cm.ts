@@ -79,7 +79,32 @@ export type CmRound = {
   v2_a: number | null;
   v2_b: number | null;
 };
-export type CmSettings = { adult_enabled: boolean; debate_seconds: number; join_code: string };
+export type CmSettings = {
+  adult_enabled: boolean;
+  debate_seconds: number;
+  join_code: string;
+  auto_mode: boolean;
+  auto_vote_seconds: number;
+  auto_reveal_seconds: number;
+  auto_verdict_seconds: number;
+};
+export type CmScore = { pseudo: string; points: number; defenses: number; conversions: number };
+export type CmTick = { auto: boolean; next_at: string | null; now: string };
+/** Barème : défenseur qui fait inverser = 3 ; converti vers la minorité gagnante = 1 ; résistant d'une majorité qui tient = 1. */
+export const SCORE_RULES = [
+  "Défendre sa minorité jusqu'à faire inverser la tendance : 3 points",
+  "Se laisser convaincre par la minorité qui l'emporte : 1 point",
+  "Rester dans la majorité quand elle tient : 1 point",
+];
+/** Rang avec ex æquo (1, 2, 2, 4…), pour l'affichage du classement. */
+export function rankScores(list: CmScore[]): (CmScore & { rank: number })[] {
+  const sorted = [...list].sort(
+    (x, y) => y.points - x.points || x.pseudo.localeCompare(y.pseudo, "fr"),
+  );
+  return sorted
+    .map((s, i) => ({ ...s, rank: i > 0 && sorted[i - 1]!.points === s.points ? 0 : i + 1 }))
+    .map((s, i, arr) => ({ ...s, rank: s.rank || arr[i - 1]!.rank }));
+}
 export type CmSession = {
   id: string;
   status: "active" | "archived";

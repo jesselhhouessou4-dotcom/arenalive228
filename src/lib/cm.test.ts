@@ -195,3 +195,22 @@ describe("liste de 100+ questions : recherche, filtres, pagination", () => {
     expect(moveItem(["a", "b", "c"], 0, 5)).toEqual(["a", "b", "c"]);
   });
 });
+
+describe("classement", () => {
+  it("rang avec ex æquo et tri par points puis pseudo", async () => {
+    const { rankScores } = await import("./cm");
+    const r = rankScores([
+      { pseudo: "Cleo", points: 1, defenses: 0, conversions: 1 },
+      { pseudo: "Ana", points: 3, defenses: 1, conversions: 0 },
+      { pseudo: "Bob", points: 1, defenses: 0, conversions: 1 },
+      { pseudo: "Dan", points: 0, defenses: 0, conversions: 0 },
+    ]);
+    expect(r.map((x) => [x.pseudo, x.rank])).toEqual([
+      ["Ana", 1],
+      ["Bob", 2],
+      ["Cleo", 2],
+      ["Dan", 4],
+    ]);
+    expect(rankScores([])).toEqual([]);
+  });
+});

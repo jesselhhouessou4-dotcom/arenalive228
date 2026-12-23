@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { cmDb, cmJoin, cmState, cmVote } from "@/lib/cm-api";
+import { cmDb, cmJoin, cmScores, cmState, cmTick, cmVote } from "@/lib/cm-api";
 import {
   clearSession,
   clockOffsetMs,
@@ -15,11 +15,14 @@ import {
   myCamp,
   outcomeText,
   percentages,
+  rankScores,
   remainingSeconds,
   saveSession,
   unanimeMessage,
   type CmChoice,
   type CmQuestionView,
+  type CmScore,
+  type CmTick,
   type CmSession_,
   type CmState,
 } from "@/lib/cm";
@@ -244,18 +247,55 @@ function Pseudos({ label, list }: { label: string; list: string[] }) {
   );
 }
 
+function Scoreboard({ scores, me }: { scores: CmScore[]; me: string }) {
+  if (scores.length === 0) return null;
+  const ranked = rankScores(scores);
+  return (
+    <div className="cm-card" style={{ marginTop: 14 }}>
+      <p style={{ margin: "0 0 8px", fontWeight: 800 }}>🏅 Classement</p>
+      <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6 }}>
+        {ranked.slice(0, 10).map((s) => (
+          <li
+            key={s.pseudo}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 8,
+              fontWeight: s.pseudo === me ? 800 : 500,
+              color: s.pseudo === me ? C.lavender : undefined,
+            }}
+          >
+            <span>
+              {s.rank}. {s.pseudo}
+            </span>
+            <span>
+              {s.points} pt{s.points > 1 ? "s" : ""}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) {
   const [st, setSt] = useState<CmState | null>(null);
   const [err, setErr] = useState("");
   const [offset, setOffset] = useState(0);
   const [tick, setTick] = useState(0);
   const [pending, setPending] = useState<CmChoice | null>(null);
+  const [auto, setAuto] = useState<CmTick | null>(null);
+  const [scores, setScores] = useState<CmScore[]>([]);
   const lastRev = useRef<number | undefined>(undefined);
 
   const refresh = useCallback(async () => {
     try {
+      const t = await cmTick().catch(() => null); // fait avancer le mode automatique quand l'échéance est passée
       const s = await cmState(session.token);
+      setAuto(t);
       setSt(s);
+      if (s.step === "verdict" || s.step === "fin")
+        setScores(await cmScores(session.token).catch(() => []));
       setOffset(clockOffsetMs(s.now));
       setErr("");
       lastRev.current = s.rev;
@@ -309,11 +349,28 @@ function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) 
     );
   const q = st.question;
   const secs = remainingSeconds(st.debate_ends_at, new Date(Date.now() + offset + tick * 0));
+  const nextIn =
+    auto?.auto && auto.next_at
+      ? remainingSeconds(auto.next_at, new Date(Date.now() + offset + tick * 0))
+      : null;
+  const countdown =
+    nextIn !== null && st.step !== "fin" && st.step !== "defense" ? (
+      <p style={{ margin: "0 0 10px", fontSize: 13, color: C.lavender }}>
+        ⏱ Étape suivante dans {formatTimer(nextIn)}
+      </p>
+    ) : null;
+  const scoreboard = <Scoreboard scores={scores} me={st.pseudo} />;
   const header = (
     <p style={{ margin: "0 0 12px", opacity: 0.7, fontSize: 14 }}>
       {st.pseudo}
       {st.round_no ? ` · Question ${st.round_no}` : ""}
     </p>
+  );
+  const head = (
+    <>
+      {header}
+      {countdown}
+    </>
   );
   const note = err ? (
     <p role="status" style={{ color: "#ffd9a0", fontSize: 14 }}>
@@ -324,7 +381,7 @@ function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) 
   if (st.step === "aucune" || st.step === "attente" || !q) {
     return (
       <Shell>
-        {header}
+        {head}
         <div className="cm-card" style={{ textAlign: "center" }}>
           <p style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>
             {st.step === "fin" ? "Partie terminée" : "On attend la prochaine question…"}
@@ -335,6 +392,7 @@ function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) 
               : "Garde cet écran ouvert, il se met à jour tout seul."}
           </p>
         </div>
+        {st.step === "fin" && scoreboard}
         {note}
       </Shell>
     );
@@ -346,7 +404,7 @@ function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) 
     const canVote = !second || !!st.my_vote1;
     return (
       <Shell>
-        {header}
+        {head}
         <QuestionBlock q={q}>
           <p style={{ margin: 0, color: C.lavender, fontWeight: 700 }}>
             {second ? "2e vote : as-tu changé d'avis ?" : "1er vote, en secret"}
@@ -386,7 +444,7 @@ function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) 
     const tie = r1?.majority === "egalite";
     return (
       <Shell>
-        {header}
+        {head}
         <QuestionBlock q={q}>
           {r1 && <Bars q={q} a={r1.a} b={r1.b} me={st.my_vote1} win={majoritySide(r1.majority)} />}
           {r1 && r1.majority === "unanime" ? (
@@ -440,7 +498,7 @@ function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) 
   return (
     <Shell>
       {flipped && <Confetti />}
-      {header}
+      {head}
       <QuestionBlock q={q}>
         <div
           className="cm-card cm-badge"
@@ -481,6 +539,7 @@ function Game({ session, onLost }: { session: CmSession_; onLost: () => void }) 
           </div>
         )}
       </QuestionBlock>
+      {scoreboard}
       {note}
     </Shell>
   );

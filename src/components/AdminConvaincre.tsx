@@ -1,5 +1,5 @@
 // CONVAINCRE LA MAJORITÉ — espace admin. Les droits sont vérifiés par la base (fonctions cm_* et RLS) ; l'interface ne fait que les refléter.
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -38,7 +38,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { cmDb, cmRpc } from "@/lib/cm-api";
+import { cmDb, cmRpc, cmScores } from "@/lib/cm-api";
 import { compressImage } from "@/lib/queries";
 import {
   CM_EVENT_PATH,
@@ -52,6 +52,8 @@ import {
   markDuplicates,
   moveItem,
   paginate,
+  rankScores,
+  SCORE_RULES,
   parseImport,
   validateQuestion,
   type AdminAction,
@@ -160,6 +162,18 @@ export function AdminConvaincre() {
     onError: (e) => toast.error(errMsg(e)),
   });
 
+  const scores = useQuery({
+    queryKey: ["cm-admin", "scores", live.data?.rev ?? 0],
+    enabled: !!session.data,
+    queryFn: () => cmScores(),
+  });
+  const autoOn = settings.data?.auto_mode ?? false;
+  useEffect(() => {
+    if (!autoOn) return;
+    const t = setInterval(() => void cmRpc("cm_tick").catch(() => null), 3000); // fait avancer la partie même si aucun joueur n'est connecté
+    return () => clearInterval(t);
+  }, [autoOn]);
+
   const step = live.data?.step ?? "aucune";
   const hasSession = !!session.data;
   const playedIds = useMemo(
@@ -234,6 +248,24 @@ export function AdminConvaincre() {
         )}
       </section>
 
+      <AutoBox settings={settings.data} onChanged={refresh} />
+      {hasSession && (scores.data ?? []).length > 0 && (
+        <section className={box}>
+          <h2 className="font-bold">Classement de la partie</h2>
+          <ol className="space-y-1 text-sm">
+            {rankScores(scores.data ?? []).map((x) => (
+              <li key={x.pseudo} className="flex justify-between gap-2">
+                <span>
+                  {x.rank}. {x.pseudo}
+                </span>
+                <span className="font-semibold">
+                  {x.points} pt{x.points > 1 ? "s" : ""}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       <SettingsBox settings={settings.data} onChanged={refresh} />
       <PlayersBox
         players={players.data ?? []}
@@ -317,6 +349,86 @@ function ResetButtons({ onReset }: { onReset: (erase: boolean) => void }) {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+  );
+}
+
+function AutoBox({
+  settings,
+  onChanged,
+}: {
+  settings: CmSettings | undefined;
+  onChanged: () => void;
+}) {
+  const [v, setV] = useState<{ vote: string; reveal: string; verdict: string } | null>(null);
+  const save = useMutation({
+    mutationFn: (a: { on: boolean; vote: number; reveal: number; verdict: number }) =>
+      cmRpc("cm_set_auto", {
+        p_on: a.on,
+        p_vote: a.vote,
+        p_reveal: a.reveal,
+        p_verdict: a.verdict,
+      }),
+    onSuccess: () => {
+      onChanged();
+      toast.success("Mode automatique enregistré");
+    },
+    onError: (e) => toast.error(errMsg(e)),
+  });
+  if (!settings) return null;
+  const cur = v ?? {
+    vote: String(settings.auto_vote_seconds),
+    reveal: String(settings.auto_reveal_seconds),
+    verdict: String(settings.auto_verdict_seconds),
+  };
+  const num = (x: string) => Number(x) || 0;
+  const send = (on: boolean) =>
+    save.mutate({ on, vote: num(cur.vote), reveal: num(cur.reveal), verdict: num(cur.verdict) });
+  const field = (label: string, key: "vote" | "reveal" | "verdict") => (
+    <label className="text-sm">
+      {label}
+      <Input
+        type="number"
+        value={cur[key]}
+        onChange={(e) => setV({ ...cur, [key]: e.target.value })}
+        className="mt-1 w-28"
+      />
+    </label>
+  );
+  return (
+    <section className={box}>
+      <label className="flex items-center justify-between gap-3">
+        <span className="font-bold">Mode automatique</span>
+        <Switch
+          checked={settings.auto_mode}
+          disabled={save.isPending}
+          onCheckedChange={(on) => send(on)}
+        />
+      </label>
+      <p className="text-xs text-muted-foreground">
+        La partie avance seule : vote, résultats, débat, 2e vote, verdict, question suivante. Les
+        boutons manuels restent utilisables. Si personne ne vote, elle attend.
+      </p>
+      <div className="flex flex-wrap items-end gap-3">
+        {field("Durée d'un vote (s)", "vote")}
+        {field("Résultats affichés (s)", "reveal")}
+        {field("Verdict affiché (s)", "verdict")}
+        <Button
+          variant="outline"
+          disabled={save.isPending}
+          onClick={() => send(settings.auto_mode)}
+        >
+          Enregistrer les durées
+        </Button>
+      </div>
+      <details className="text-xs text-muted-foreground">
+        <summary className="cursor-pointer">Barème des points</summary>
+        <ul className="mt-1 list-disc pl-5">
+          {SCORE_RULES.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </details>
+    </section>
   );
 }
 

@@ -44,6 +44,315 @@ export type Database = {
           },
         ]
       }
+      cm_live: {
+        Row: {
+          id: number
+          rev: number
+          round_id: string | null
+          session_id: string | null
+          step: string
+          updated_at: string
+          votes_done: number
+          votes_expected: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          rev?: number
+          round_id?: string | null
+          session_id?: string | null
+          step?: string
+          updated_at?: string
+          votes_done?: number
+          votes_expected?: number
+        }
+        Update: {
+          id?: number
+          rev?: number
+          round_id?: string | null
+          session_id?: string | null
+          step?: string
+          updated_at?: string
+          votes_done?: number
+          votes_expected?: number
+        }
+        Relationships: []
+      }
+      cm_players: {
+        Row: {
+          id: string
+          joined_at: string
+          last_seen: string
+          pseudo: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          joined_at?: string
+          last_seen?: string
+          pseudo: string
+          token_hash: string
+        }
+        Update: {
+          id?: string
+          joined_at?: string
+          last_seen?: string
+          pseudo?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
+      cm_questions: {
+        Row: {
+          created_at: string
+          id: string
+          image_a_url: string | null
+          image_b_url: string | null
+          image_url: string | null
+          option_a: string
+          option_b: string
+          sort_order: number
+          tag: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          image_a_url?: string | null
+          image_b_url?: string | null
+          image_url?: string | null
+          option_a: string
+          option_b: string
+          sort_order?: number
+          tag?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_a_url?: string | null
+          image_b_url?: string | null
+          image_url?: string | null
+          option_a?: string
+          option_b?: string
+          sort_order?: number
+          tag?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      cm_rounds: {
+        Row: {
+          closed_at: string | null
+          created_at: string
+          id: string
+          image_a_url: string | null
+          image_b_url: string | null
+          image_url: string | null
+          majority1: string | null
+          option_a: string
+          option_b: string
+          outcome: string | null
+          question_id: string | null
+          round_no: number
+          session_id: string
+          tag: string
+          title: string
+          v1_a: number | null
+          v1_b: number | null
+          v2_a: number | null
+          v2_b: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          created_at?: string
+          id?: string
+          image_a_url?: string | null
+          image_b_url?: string | null
+          image_url?: string | null
+          majority1?: string | null
+          option_a: string
+          option_b: string
+          outcome?: string | null
+          question_id?: string | null
+          round_no: number
+          session_id: string
+          tag: string
+          title: string
+          v1_a?: number | null
+          v1_b?: number | null
+          v2_a?: number | null
+          v2_b?: number | null
+        }
+        Update: {
+          closed_at?: string | null
+          created_at?: string
+          id?: string
+          image_a_url?: string | null
+          image_b_url?: string | null
+          image_url?: string | null
+          majority1?: string | null
+          option_a?: string
+          option_b?: string
+          outcome?: string | null
+          question_id?: string | null
+          round_no?: number
+          session_id?: string
+          tag?: string
+          title?: string
+          v1_a?: number | null
+          v1_b?: number | null
+          v2_a?: number | null
+          v2_b?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cm_rounds_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "cm_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cm_rounds_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "cm_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cm_sessions: {
+        Row: {
+          archived_at: string | null
+          auto_next_at: string | null
+          auto_step: string | null
+          created_at: string
+          current_round_id: string | null
+          debate_ends_at: string | null
+          excluded_ids: string[]
+          id: string
+          order_ids: string[]
+          status: string
+          step: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          auto_next_at?: string | null
+          auto_step?: string | null
+          created_at?: string
+          current_round_id?: string | null
+          debate_ends_at?: string | null
+          excluded_ids?: string[]
+          id?: string
+          order_ids?: string[]
+          status?: string
+          step?: string
+        }
+        Update: {
+          archived_at?: string | null
+          auto_next_at?: string | null
+          auto_step?: string | null
+          created_at?: string
+          current_round_id?: string | null
+          debate_ends_at?: string | null
+          excluded_ids?: string[]
+          id?: string
+          order_ids?: string[]
+          status?: string
+          step?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cm_sessions_round_fk"
+            columns: ["current_round_id"]
+            isOneToOne: false
+            referencedRelation: "cm_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cm_settings: {
+        Row: {
+          adult_enabled: boolean
+          auto_mode: boolean
+          auto_reveal_seconds: number
+          auto_verdict_seconds: number
+          auto_vote_seconds: number
+          debate_seconds: number
+          id: number
+          join_code: string
+        }
+        ComputedFields: never
+        Insert: {
+          adult_enabled?: boolean
+          auto_mode?: boolean
+          auto_reveal_seconds?: number
+          auto_verdict_seconds?: number
+          auto_vote_seconds?: number
+          debate_seconds?: number
+          id?: number
+          join_code?: string
+        }
+        Update: {
+          adult_enabled?: boolean
+          auto_mode?: boolean
+          auto_reveal_seconds?: number
+          auto_verdict_seconds?: number
+          auto_vote_seconds?: number
+          debate_seconds?: number
+          id?: number
+          join_code?: string
+        }
+        Relationships: []
+      }
+      cm_votes: {
+        Row: {
+          choice: string
+          id: string
+          phase: number
+          player_id: string
+          round_id: string
+          voted_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          choice: string
+          id?: string
+          phase: number
+          player_id: string
+          round_id: string
+          voted_at?: string
+        }
+        Update: {
+          choice?: string
+          id?: string
+          phase?: number
+          player_id?: string
+          round_id?: string
+          voted_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cm_votes_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "cm_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cm_votes_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "cm_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_registrations: {
         Row: {
           created_at: string
@@ -459,11 +768,18 @@ export type Database = {
       }
       mdn_gift_ideas: {
         Row: {
+          audience: string
+          category: string | null
           created_at: string
           description: string
           id: string
+          is_favorite: boolean
+          kind: string
           photo_url: string | null
+          price_approx: boolean
           price_fcfa: number | null
+          price_max: number | null
+          price_min: number | null
           sort_order: number
           stand: string | null
           title: string
@@ -472,11 +788,18 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          audience?: string
+          category?: string | null
           created_at?: string
           description?: string
           id?: string
+          is_favorite?: boolean
+          kind?: string
           photo_url?: string | null
+          price_approx?: boolean
           price_fcfa?: number | null
+          price_max?: number | null
+          price_min?: number | null
           sort_order?: number
           stand?: string | null
           title: string
@@ -484,11 +807,18 @@ export type Database = {
           visible?: boolean
         }
         Update: {
+          audience?: string
+          category?: string | null
           created_at?: string
           description?: string
           id?: string
+          is_favorite?: boolean
+          kind?: string
           photo_url?: string | null
+          price_approx?: boolean
           price_fcfa?: number | null
+          price_max?: number | null
+          price_min?: number | null
           sort_order?: number
           stand?: string | null
           title?: string
@@ -984,6 +1314,60 @@ export type Database = {
         Args: { _at: string; _match_id: string }
         Returns: number
       }
+      cm__close_vote: { Args: Record<PropertyKey, never>; Returns: undefined }
+      cm__next_question: { Args: { p_question_id?: string }; Returns: Json }
+      cm__player_from_token: {
+        Args: { p_token: string }
+        Returns: {
+          id: string
+          joined_at: string
+          last_seen: string
+          pseudo: string
+          token_hash: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "cm_players"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      cm__require_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cm__sync_live: { Args: Record<PropertyKey, never>; Returns: undefined }
+      cm_close_vote: { Args: Record<PropertyKey, never>; Returns: undefined }
+      cm_import_questions: { Args: { p_items: Json }; Returns: Json }
+      cm_join: { Args: { p_code: string; p_pseudo: string }; Returns: Json }
+      cm_kick_player: { Args: { p_id: string }; Returns: undefined }
+      cm_next_question: { Args: { p_question_id?: string }; Returns: Json }
+      cm_regenerate_code: { Args: Record<PropertyKey, never>; Returns: string }
+      cm_reorder_questions: { Args: { p_ids: string[] }; Returns: undefined }
+      cm_reset_session: { Args: { p_erase?: boolean }; Returns: undefined }
+      cm_scores: { Args: { p_token?: string }; Returns: Json }
+      cm_set_auto: {
+        Args: {
+          p_on: boolean
+          p_reveal: number
+          p_verdict: number
+          p_vote: number
+        }
+        Returns: undefined
+      }
+      cm_set_settings: {
+        Args: { p_adult: boolean; p_debate_seconds: number }
+        Returns: undefined
+      }
+      cm_start_debate: { Args: Record<PropertyKey, never>; Returns: undefined }
+      cm_start_session: {
+        Args: { p_exclude_played?: boolean; p_shuffle?: boolean }
+        Returns: string
+      }
+      cm_start_vote2: { Args: Record<PropertyKey, never>; Returns: undefined }
+      cm_state: { Args: { p_token: string }; Returns: Json }
+      cm_tick: { Args: Record<PropertyKey, never>; Returns: Json }
+      cm_vote: { Args: { p_choice: string; p_token: string }; Returns: Json }
       event_participant_count: { Args: { p_event: string }; Returns: number }
       has_admin_permission: {
         Args: { _perm: string; _user_id: string }

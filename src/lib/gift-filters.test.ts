@@ -46,6 +46,12 @@ describe("budget, catégories, coups de cœur, recherche", () => {
     expect(ids(filterGiftIdeas(list, { ...GIFT_NO_FILTER, maxBudget: 1000 }))).toEqual(["1", "2", "6", "7"]);
     expect(ids(filterGiftIdeas(list, { ...GIFT_NO_FILTER, maxBudget: 2000 }))).toEqual(["1", "2", "3", "4", "6", "7"]);
   });
+  it("utilise aussi le prix unique des anciennes idées, sans réécrire leurs données", () => {
+    const legacy = [{ id: "old", title: "Ancienne idée", price_fcfa: 1500 }, { id: "range", title: "Fourchette", price_fcfa: 5000, price_min: 500, price_max: 5000 }];
+    expect(ids(filterGiftIdeas(legacy, { ...GIFT_NO_FILTER, maxBudget: 1000 }))).toEqual(["range"]);
+    expect(ids(filterGiftIdeas(legacy, { ...GIFT_NO_FILTER, sort: "prix_asc" }))).toEqual(["range", "old"]);
+    expect(legacy[0]?.price_fcfa).toBe(1500);
+  });
   it("catégorie, coups de cœur, recherche sans accents", () => {
     expect(ids(filterGiftIdeas(list, { ...GIFT_NO_FILTER, tab: "femme", category: "Mode" }))).toEqual(["6"]);
     expect(ids(filterGiftIdeas(list, { ...GIFT_NO_FILTER, onlyFavorites: true }))).toEqual(["1", "5"]);

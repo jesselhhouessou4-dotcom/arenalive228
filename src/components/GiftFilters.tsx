@@ -1,4 +1,6 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { giftFilterFromSearch, giftFilterToSearch } from "@/lib/gift-filter-search";
 import {
   GIFT_NO_FILTER,
   GIFT_SORT_LABEL,
@@ -27,11 +29,24 @@ const LAV = "#d8c0fa";
  *   <GiftFilterBar f={f} />
  *   {f.groups.map((g) => ( …tes cartes avec g.items… ))}
  */
-export function useGiftFilters<T extends FilterableIdea>(ideas: T[]) {
-  const [filter, setFilter] = useState<GiftFilterState>(GIFT_NO_FILTER);
-  const set = useCallback((patch: Partial<GiftFilterState>) => setFilter((f) => ({ ...f, ...patch })), []);
-  const reset = useCallback(() => setFilter(GIFT_NO_FILTER), []);
-  const setTab = useCallback((tab: GiftTab) => setFilter((f) => ({ ...f, tab, category: null })), []);
+export function useGiftFilters<T extends FilterableIdea>(ideas: T[], from: "/idees-cadeaux" | "/admin/idees-cadeaux" = "/idees-cadeaux") {
+  const search = useSearch({ strict: false });
+  const navigate = useNavigate({ from });
+  const filter = useMemo(() => giftFilterFromSearch(search), [search]);
+  const setFilter = useCallback((next: GiftFilterState) => {
+    void navigate({
+      to: ".",
+      replace: true,
+      resetScroll: false,
+      search: (previous) => {
+        const { giftTab, giftCategory, giftBudget, giftQuery, giftFavorites, giftSort, ...other } = previous;
+        return { ...other, ...giftFilterToSearch(next) };
+      },
+    });
+  }, [navigate]);
+  const set = useCallback((patch: Partial<GiftFilterState>) => setFilter({ ...filter, ...patch }), [filter, setFilter]);
+  const reset = useCallback(() => setFilter(GIFT_NO_FILTER), [setFilter]);
+  const setTab = useCallback((tab: GiftTab) => setFilter({ ...filter, tab, category: null }), [filter, setFilter]);
 
   const tabs = useMemo(() => giftTabs(ideas), [ideas]);
   // Les catégories proposées dépendent de l'onglet choisi.
@@ -84,8 +99,8 @@ export function GiftFilterBar<T extends FilterableIdea>({ f }: { f: GiftFilters<
         className="w-full rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-white/55 focus:border-[#d8c0fa]"
       />
 
-      {tabs.length > 1 && (
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Pour qui ?">
+      {tabs.length > 0 && (
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Pour qui ?">
           <Chip active={filter.tab === "tous"} onClick={() => setTab("tous")}>
             Tout ({total})
           </Chip>
@@ -134,7 +149,7 @@ export function GiftFilterBar<T extends FilterableIdea>({ f }: { f: GiftFilters<
         </div>
       )}
 
-      {categories.length > 1 && (
+      {categories.length > 0 && (
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Catégories">
           <Chip active={filter.category === null} onClick={() => set({ category: null })}>
             Toutes catégories

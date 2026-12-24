@@ -6,6 +6,12 @@ export type GiftIdea = {
   title: string;
   description: string;
   price_fcfa: number | null;
+  audience?: "femme" | "homme" | "mixte" | null;
+  category?: string | null;
+  kind?: "idee" | "combinaison" | null;
+  price_min?: number | null;
+  price_max?: number | null;
+  is_favorite?: boolean | null;
   stand: string | null;
   photo_url: string | null;
   visible: boolean;

@@ -11,6 +11,7 @@ export type FilterableIdea = {
   audience?: string | null;
   /** 'idee' | 'combinaison' (vide = idee) */
   kind?: string | null;
+  price_fcfa?: number | null;
   price_min?: number | null;
   price_max?: number | null;
   is_favorite?: boolean | null;
@@ -62,8 +63,8 @@ const audienceOf = (i: FilterableIdea) => (i.audience === "femme" || i.audience 
 const isCombo = (i: FilterableIdea) => i.kind === "combinaison";
 
 /** Le prix le plus bas qu'on peut payer pour cette idée (null si inconnu). */
-export function giftMinPrice(i: Pick<FilterableIdea, "price_min" | "price_max">): number | null {
-  return i.price_min ?? i.price_max ?? null;
+export function giftMinPrice(i: Pick<FilterableIdea, "price_min" | "price_max" | "price_fcfa">): number | null {
+  return i.price_min ?? i.price_max ?? i.price_fcfa ?? null;
 }
 
 export function filterGiftIdeas<T extends FilterableIdea>(list: T[], f: GiftFilterState): T[] {
@@ -129,7 +130,7 @@ export function giftFavorites<T extends FilterableIdea>(list: T[]): T[] {
   return list.filter((i) => i.is_favorite && !isCombo(i));
 }
 
-export function giftBudgetBounds(list: Pick<FilterableIdea, "price_min" | "price_max">[]): { min: number; max: number; step: number } {
+export function giftBudgetBounds(list: Pick<FilterableIdea, "price_min" | "price_max" | "price_fcfa">[]): { min: number; max: number; step: number } {
   const top = list.reduce((m, i) => Math.max(m, giftMinPrice(i) ?? 0), 0);
   return {
     min: GIFT_BUDGET_STEP,

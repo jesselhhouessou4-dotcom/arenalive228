@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { ArrowDown, ArrowUp, ImagePlus, Pencil, Plus, Trash2 } from "lucide-react";
 import { errMsg } from "@/components/admin-ui";
 import { Empty, ErrorBox, LoadingList } from "@/components/common";
+import { GiftFilterBar, useGiftFilters } from "@/components/GiftFilters";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -47,6 +49,8 @@ import {
 export function GiftIdeasAdmin() {
   const qc = useQueryClient();
   const ideas = useQuery({ queryKey: [...GIFTS_KEY, "all"], queryFn: fetchAllIdeas });
+  const all = useMemo(() => ideas.data ?? [], [ideas.data]);
+  const filters = useGiftFilters(all, "/admin/idees-cadeaux");
   const refresh = () => qc.invalidateQueries({ queryKey: GIFTS_KEY });
 
   async function setVisible(idea: GiftIdea, visible: boolean) {
@@ -102,6 +106,12 @@ export function GiftIdeasAdmin() {
         <IdeaDialog onDone={refresh} />
       </div>
 
+      {all.length > 0 && (
+        <div className="min-w-0 rounded-2xl p-4" style={{ background: "#5e080c" }}>
+          <GiftFilterBar f={filters} />
+        </div>
+      )}
+
       {ideas.isLoading ? (
         <LoadingList />
       ) : ideas.error ? (
@@ -109,7 +119,7 @@ export function GiftIdeasAdmin() {
       ) : !ideas.data?.length ? (
         <Empty>Ajoute ta première idée cadeau.</Empty>
       ) : (
-        ideas.data.map((idea, index) => (
+        filters.results.map((idea) => (
           <div key={idea.id} className="flex items-center gap-3 rounded-2xl border bg-card p-3">
             <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-secondary">
               {idea.photo_url ? <img src={idea.photo_url} alt="" className="h-full w-full object-cover" loading="lazy" /> : <div className="flex h-full w-full items-center justify-center text-2xl">🎁</div>}
@@ -119,16 +129,19 @@ export function GiftIdeasAdmin() {
               <p className="truncate text-xs text-muted-foreground">
                 {[formatPrice(idea.price_fcfa), idea.stand].filter(Boolean).join(" · ") || "Sans prix"}
               </p>
+              <p className="truncate text-xs text-muted-foreground">
+                {[idea.kind === "combinaison" ? "Combinaison" : idea.audience === "femme" ? "Pour elle" : idea.audience === "homme" ? "Pour lui" : "Pour tous", idea.category, idea.is_favorite ? "⭐ Coup de cœur" : null].filter(Boolean).join(" · ")}
+              </p>
             </div>
             <div className="flex flex-col items-center gap-1 text-[10px]">
               Visible
               <Switch checked={idea.visible} onCheckedChange={(v) => setVisible(idea, v)} aria-label={`Rendre « ${idea.title} » visible`} />
             </div>
             <div className="flex flex-col">
-              <Button variant="ghost" size="icon" className="h-6 w-6" disabled={index === 0} onClick={() => move(idea, -1)} aria-label="Monter">
+              <Button variant="ghost" size="icon" className="h-6 w-6" disabled={filters.filtered || all[0]?.id === idea.id} onClick={() => move(idea, -1)} aria-label="Monter">
                 <ArrowUp className="h-4 w-4" />
               </Button>
-              <Button variant="ghost" size="icon" className="h-6 w-6" disabled={index === (ideas.data?.length ?? 0) - 1} onClick={() => move(idea, 1)} aria-label="Descendre">
+              <Button variant="ghost" size="icon" className="h-6 w-6" disabled={filters.filtered || all[all.length - 1]?.id === idea.id} onClick={() => move(idea, 1)} aria-label="Descendre">
                 <ArrowDown className="h-4 w-4" />
               </Button>
             </div>
@@ -251,6 +264,10 @@ function IdeaDialog({ initial, onDone, trigger }: IdeaDialogProps) {
         stand: f.stand.trim() || null,
         photo_url,
         visible: f.visible,
+        audience: f.audience,
+        category: f.category.trim() || null,
+        kind: f.kind,
+        is_favorite: f.favorite,
       };
       if (initial) await updateIdea(initial.id, payload);
       else await createIdea(payload);
@@ -312,6 +329,41 @@ function IdeaDialog({ initial, onDone, trigger }: IdeaDialogProps) {
             <Textarea id="gift-desc" rows={3} value={f.description} maxLength={300} onChange={(e) => setF({ ...f, description: e.target.value })} />
           </div>
           <div className="grid grid-cols-2 gap-3">
+            <div className="min-w-0 space-y-1.5">
+              <Label htmlFor="gift-audience">Pour qui ?</Label>
+              <Select value={f.audience} onValueChange={(value) => {
+                if (value === "femme" || value === "homme" || value === "mixte") setF({ ...f, audience: value });
+              }}>
+                <SelectTrigger id="gift-audience"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="femme">Pour elle</SelectItem>
+                  <SelectItem value="homme">Pour lui</SelectItem>
+                  <SelectItem value="mixte">Pour tous</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="min-w-0 space-y-1.5">
+              <Label htmlFor="gift-kind">Type</Label>
+              <Select value={f.kind} onValueChange={(value) => {
+                if (value === "idee" || value === "combinaison") setF({ ...f, kind: value });
+              }}>
+                <SelectTrigger id="gift-kind"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="idee">Idée</SelectItem>
+                  <SelectItem value="combinaison">Combinaison</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="gift-category">Catégorie (facultatif)</Label>
+            <Input id="gift-category" value={f.category} maxLength={60} onChange={(e) => setF({ ...f, category: e.target.value })} placeholder="Ex : Bijoux et accessoires" />
+          </div>
+          <div className="flex items-center justify-between rounded-xl border p-3">
+            <Label htmlFor="gift-favorite">Coup de cœur</Label>
+            <Switch id="gift-favorite" checked={f.favorite} onCheckedChange={(favorite) => setF({ ...f, favorite })} />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="gift-price">Prix (FCFA)</Label>
               <Input id="gift-price" inputMode="numeric" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} placeholder="1500" />
@@ -341,5 +393,9 @@ function fromIdea(i?: GiftIdea) {
     price: i?.price_fcfa == null ? "" : String(i.price_fcfa),
     stand: i?.stand ?? "",
     visible: i?.visible ?? true,
+    audience: i?.audience ?? "mixte",
+    category: i?.category ?? "",
+    kind: i?.kind ?? "idee",
+    favorite: i?.is_favorite ?? false,
   };
 }

@@ -1,3 +1,8 @@
+# Filtres des idées cadeaux
+- [ ] Brancher les filtres publics et admin et permettre le classement dans le formulaire.
+- [ ] Archiver les doublons sans perdre les fichiers envoyés.
+- [ ] Vérifier la compilation, les tests et les parcours sur téléphone et ordinateur.
+
 # Idées cadeaux
 - [x] Corriger les erreurs de typage et ajouter les accès publics et admin.
 - [x] Vérifier les 15 tests et les liens publics sur téléphone, les liens admin connectés et l’ouverture du formulaire.

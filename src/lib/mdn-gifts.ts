@@ -40,6 +40,10 @@ export type GiftIdeaInput = {
   stand: string | null;
   photo_url: string | null;
   visible: boolean;
+  audience?: "femme" | "homme" | "mixte";
+  category?: string | null;
+  kind?: "idee" | "combinaison";
+  is_favorite?: boolean;
 };
 
 export async function createIdea(input: GiftIdeaInput): Promise<void> {

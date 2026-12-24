@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { giftSearchValidator } from "@/lib/gift-filter-search";
 import { GiftIdeas } from "@/components/GiftIdeas";
 
 export const Route = createFileRoute("/idees-cadeaux")({
+  validateSearch: giftSearchValidator,
   head: () => ({
     meta: [
       { title: "Idées cadeaux — Tirage du Marché de Noël" },

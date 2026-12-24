@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { GiftFilterBar, useGiftFilters } from "@/components/GiftFilters";
 import { useQuery } from "@tanstack/react-query";
 import { buildGiftMessage, formatPrice, whatsappLink, DEFAULT_WHATSAPP_NUMBER, type GiftIdea } from "@/lib/mdn-gifts-core";
 import { GIFTS_KEY, fetchVisibleIdeas, fetchWhatsAppNumber } from "@/lib/mdn-gifts";
@@ -18,6 +20,8 @@ export function GiftIdeas({ participant, heading = true }: Props) {
   const ideas = useQuery({ queryKey: [...GIFTS_KEY, "visible"], queryFn: fetchVisibleIdeas });
   const number = useQuery({ queryKey: [...GIFTS_KEY, "number"], queryFn: fetchWhatsAppNumber, staleTime: 60_000 });
   const wa = number.data ?? DEFAULT_WHATSAPP_NUMBER;
+  const all = useMemo(() => ideas.data ?? [], [ideas.data]);
+  const f = useGiftFilters(all);
 
   return (
     <section aria-labelledby="mdn-gifts-title" className="w-full text-white">
@@ -48,11 +52,19 @@ export function GiftIdeas({ participant, heading = true }: Props) {
       ) : !ideas.data?.length ? (
         <p className="rounded-2xl bg-black/25 p-4 text-center text-sm opacity-90">Les idées cadeaux arrivent bientôt.</p>
       ) : (
-        <ul className="grid grid-cols-2 gap-3">
-          {ideas.data.map((idea) => (
-            <IdeaCard key={idea.id} idea={idea} whatsapp={wa} participant={participant} />
+        <div className="min-w-0 space-y-5">
+          <GiftFilterBar f={f} />
+          {f.groups.map((group) => (
+            <div key={group.category ?? "_"} className="space-y-2">
+              {group.category && <h3 className="text-sm font-extrabold uppercase tracking-wide" style={{ color: "#d8c0fa" }}>{group.category}</h3>}
+              <ul className="grid grid-cols-2 gap-3">
+                {group.items.map((idea) => (
+                  <IdeaCard key={idea.id} idea={idea} whatsapp={wa} participant={participant} />
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </section>
   );

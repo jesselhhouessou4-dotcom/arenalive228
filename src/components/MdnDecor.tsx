@@ -108,8 +108,11 @@ export function OutlinedTitle({
 }
 
 /** Logo BeLBS (fichier sur le CDN) ; si l'image manque, le nom en lettres. */
+const LOGO_PUBLIC = "/belbs-logo.png";
+
 function BelbsLogo() {
   const [failed, setFailed] = useState(false);
+  const [src, setSrc] = useState(LOGO_PUBLIC);
   if (failed)
     return (
       <span
@@ -121,10 +124,14 @@ function BelbsLogo() {
     );
   return (
     <img
-      src={belbsLogo.url}
+      src={src}
       alt="BeLBS"
-      className="h-20 w-auto max-w-[70vw] object-contain"
-      onError={() => setFailed(true)}
+      className="h-16 w-auto max-w-[70vw] object-contain"
+      onError={() => {
+        // 1) fichier du dépôt (fonctionne partout, y compris Cloudflare) ; 2) fichier hébergé par Lovable ; 3) texte « BeLBS »
+        if (src === LOGO_PUBLIC) setSrc(belbsLogo.url);
+        else setFailed(true);
+      }}
     />
   );
 }
@@ -196,7 +203,10 @@ export function MdnIntro({ onEnter }: { onEnter: () => void }) {
         >
           Entrer
         </button>
-        <Link to="/idees-cadeaux" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/30 px-5 text-sm font-bold text-white hover:bg-white/10">
+        <Link
+          to="/idees-cadeaux"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/30 px-5 text-sm font-bold text-white hover:bg-white/10"
+        >
           Voir les idées cadeaux
         </Link>
       </div>

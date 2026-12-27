@@ -50,7 +50,7 @@ describe("prix", () => {
 describe("message WhatsApp", () => {
   it("sans connexion : seulement l'idée choisie", () => {
     const m = buildGiftMessage({ title: " Bracelet en perles ", price_fcfa: 1500 });
-    expect(m).toBe("Bonjour ! Je suis intéressé(e) par l’idée cadeau « Bracelet en perles » (1 500 FCFA) vue sur le Marché de Noël BeLBS × Vioum.");
+    expect(m).toBe("Bonjour ! Je suis intéressé(e) par l’idée cadeau « Bracelet en perles » (1 500 FCFA) vue sur le Marché de Noël LeMAG LBS × Vioum.");
   });
   it("sans prix : aucun montant dans le message", () => {
     expect(buildGiftMessage({ title: "Surprise", price_fcfa: null })).not.toMatch(/FCFA/);

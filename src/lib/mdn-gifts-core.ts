@@ -65,7 +65,7 @@ export type GiftMessageInput = {
  */
 export function buildGiftMessage(g: GiftMessageInput): string {
   const price = formatPrice(g.price_fcfa);
-  let text = `Bonjour ! Je suis intéressé(e) par l’idée cadeau « ${g.title.trim()} »${price ? ` (${price})` : ""} vue sur le Marché de Noël BeLBS × Vioum.`;
+  let text = `Bonjour ! Je suis intéressé(e) par l’idée cadeau « ${g.title.trim()} »${price ? ` (${price})` : ""} vue sur le Marché de Noël LeMAG LBS × Vioum.`;
   const name = g.participantName?.trim();
   if (name) {
     const cls = g.participantClass?.trim();

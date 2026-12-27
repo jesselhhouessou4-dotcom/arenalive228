@@ -7,7 +7,7 @@ export const Route = createFileRoute("/idees-cadeaux")({
   head: () => ({
     meta: [
       { title: "Idées cadeaux — Tirage du Marché de Noël" },
-      { name: "description", content: "Des idées de cadeaux pour le tirage du Marché de Noël BeLBS × Vioum." },
+      { name: "description", content: "Des idées de cadeaux pour le tirage du Marché de Noël LeMAG LBS × Vioum." },
       { property: "og:title", content: "Idées cadeaux — Marché de Noël" },
       { property: "og:description", content: "Des idées de cadeaux pour le tirage du Marché de Noël." },
       { property: "og:type", content: "website" },
